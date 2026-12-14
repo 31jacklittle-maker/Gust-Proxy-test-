@@ -4690,6 +4690,7 @@
         #ntSearchBtn, #tutorialNext, .omni-btn.go { background: var(--dg-grad) !important; color: #000 !important; }
         #ntGithubBtn, #ntDiscordBtn { display: none !important; }
         #gustUpdateToast { display: none !important; }
+        .settings-nav-item[data-section="tutorial"] { display: none !important; }
     </style>
     <style id="skinStyles">
         /* ═══════════════ Browser skins (mask GUST as another browser) ═══════════════ */
@@ -6666,10 +6667,6 @@
                     </button>
 
                     
-                    <div id="gustCredit"
-                        style="position:absolute; bottom:20px; right:24px; z-index:10; color:rgba(255,255,255,1); font-size:18px; font-weight:600; font-family:var(--ui); display:flex; align-items:center; gap:5px; pointer-events:none; user-select:none; text-shadow:0 1px 4px rgba(0,0,0,0.6); letter-spacing:0.02em;">
-                        Made with <i class="fas fa-heart" style="color:#ff00ff; font-size:15px;"></i> by Delta Games
-                    </div>
 
                     <div class="nt-content">
                         <div class="nt-header">
@@ -32757,6 +32754,7 @@ _VIEWER_DL_JS +
             let tutActive = false;
 
             function startTutorial(force = false) {
+                return; // intro tour removed
                 if (!force) {
                     try {
                         if (ls.getItem(TUTORIAL_KEY) === 'done') return;
