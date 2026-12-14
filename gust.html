@@ -23,9 +23,9 @@
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="GUST: A service worker -less web proxy" />
-    <title>GUST Browser</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%239de5ff' d='M288 32c0 17.7 14.3 32 32 32h32c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H352c53 0 96-43 96-96s-43-96-96-96H320c-17.7 0-32 14.3-32 32zm64 352c0 17.7 14.3 32 32 32h32c53 0 96-43 96-96s-43-96-96-96H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H384c-17.7 0-32 14.3-32 32zM128 512h32c53 0 96-43 96-96s-43-96-96-96H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H160c17.7 0 32 14.3 32 32s-14.3 32-32 32H128c-17.7 0-32 14.3-32 32s14.3 32 32 32z'/%3E%3C/svg%3E" />
+    <meta name="description" content="Delta Games: a games-first web browser" />
+    <title>Delta Games Browser</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cdefs%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='1' y1='0' x2='6' y2='0'%3E%3Cstop offset='0' stop-color='%2300ffff'/%3E%3Cstop offset='1' stop-color='%23ff00ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='7' height='7' rx='.9' fill='%23000'/%3E%3Cpath fill='url(%23g)' d='M1 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1z'/%3E%3C/svg%3E" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; connect-src ws: wss: blob: data:; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; style-src 'unsafe-inline' blob: data:; font-src blob: data:; img-src blob: data:; media-src blob: data:; frame-src blob: data: about:; child-src blob: data: about:; worker-src blob: data:; object-src blob: data:; manifest-src 'none';" />
     <!-- External shell assets (Google Fonts, Font Awesome, iso-639-1) are fetched strictly via WISP after libcurl connects -->
     <!-- ES module stub: satisfies ECMAScript 6 Modules feature detection -->
@@ -33,20 +33,21 @@
     <style>
 
         :root {
-            --bg0: #0d0f12;
-            --bg1: #181c21;
-            --bg2: #1c2026;
-            --bg3: #252b33;
-            --bg-elevated: #161a1f;
+            --bg0: #030306;
+            --bg1: #09090f;
+            --bg2: #0d0d15;
+            --bg3: #15151f;
+            --bg-elevated: #06060b;
             --surface: rgba(255, 255, 255, .08);
             --surface2: rgba(255, 255, 255, .14);
-            --bd: #4f5963;
-            --bd2: #5a6370;
-            --tx: #f0f4f8;
-            --tx2: #b8c4d0;
-            --tx3: #7d8a98;
-            --ac: #9de5ff;
-            --ac2: #70d4ff;
+            --bd: #2c2c4a;
+            --bd2: #46467a;
+            --tx: #f4f2ff;
+            --tx2: #c6c4e2;
+            --tx3: #8886ab;
+            --ac: #00ffff;
+            --ac2: #ff00ff;
+            --dg-grad: linear-gradient(90deg, #00ffff, #ff00ff);
             --ok: #8aefb0;
             --warn: #f8dc75;
             --err: #ff9595;
@@ -86,7 +87,7 @@
         }
 
         ::selection {
-            background: rgba(141, 217, 255, .25);
+            background: rgba(0,255,255, .25);
             color: var(--tx)
         }
 
@@ -322,7 +323,7 @@
         }
 
         .tab-mute-icon:hover {
-            background: rgba(157,229,255,.15);
+            background: rgba(0,255,255,.15);
         }
 
         .tab.muted .tab-mute-icon,
@@ -631,7 +632,7 @@
         }
         .omnibox.drag-over {
             border-color: var(--ac) !important;
-            background: rgba(157, 229, 255, 0.07) !important;
+            background: rgba(0,255,255, 0.07) !important;
             cursor: copy !important;
         }
         .omnibox.drag-over .url-input {
@@ -1136,7 +1137,7 @@
         #devToggle.active, #codeBtn.active, #aiBtn.active {
             border: 1px solid var(--ac) !important;
             color: var(--ac);
-            background: rgba(157, 229, 255, 0.07);
+            background: rgba(0,255,255, 0.07);
         }
 
         #zapElement.zap-picking,
@@ -2048,8 +2049,8 @@
         }
 
         .element-content.selected {
-            background: rgba(100, 210, 255, 0.18) !important;
-            box-shadow: inset 2px 0 0 rgba(100, 210, 255, 0.7);
+            background: rgba(0,255,255, 0.18) !important;
+            box-shadow: inset 2px 0 0 rgba(0,255,255, 0.7);
         }
 
         .element-toggle {
@@ -2134,10 +2135,10 @@
 
         
         .gust-highlight {
-            outline: 2.5px solid rgba(100, 210, 255, 0.92) !important;
+            outline: 2.5px solid rgba(0,255,255, 0.92) !important;
             outline-offset: 0px !important;
-            box-shadow: 0 0 0 5px rgba(100, 210, 255, 0.22), inset 0 0 0 9999px rgba(100, 210, 255, 0.18) !important;
-            background: rgba(100, 210, 255, 0.18) !important;
+            box-shadow: 0 0 0 5px rgba(0,255,255, 0.22), inset 0 0 0 9999px rgba(0,255,255, 0.18) !important;
+            background: rgba(0,255,255, 0.18) !important;
         }
 
         .log-head {
@@ -2464,7 +2465,7 @@
         .nt-overlay {
             position: absolute;
             inset: 0;
-            background: radial-gradient(1100px 600px at 20% 0%, rgba(141, 217, 255, .22), transparent 55%), linear-gradient(180deg, rgba(20, 23, 27, .7), rgba(27, 31, 36, .9));
+            background: radial-gradient(1100px 600px at 20% 0%, rgba(0,255,255, .22), transparent 55%), linear-gradient(180deg, rgba(20, 23, 27, .7), rgba(27, 31, 36, .9));
             backdrop-filter: blur(2px)
         }
 
@@ -2569,7 +2570,7 @@
         }
 
         .nt-search-engine:hover {
-            border-color: rgba(157, 229, 255, .4);
+            border-color: rgba(0,255,255, .4);
             background: rgba(20, 24, 30, .95);
         }
 
@@ -2580,7 +2581,7 @@
         }
 
         .nt-search-engine.open {
-            border-color: rgba(157, 229, 255, .5);
+            border-color: rgba(0,255,255, .5);
             background: rgba(20, 24, 30, 1);
         }
 
@@ -2734,7 +2735,7 @@
         }
 
         .nt-fav-box:hover {
-            background: rgba(157, 229, 255, .15);
+            background: rgba(0,255,255, .15);
             border-color: var(--ac);
         }
 
@@ -2904,8 +2905,8 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: rgba(157, 229, 255, 0.15);
-            border: 1px solid rgba(157, 229, 255, 0.3);
+            background: rgba(0,255,255, 0.15);
+            border: 1px solid rgba(0,255,255, 0.3);
             color: var(--ac);
             cursor: pointer;
             display: grid;
@@ -2916,8 +2917,8 @@
         }
 
         .nt-wallpaper-btn:hover {
-            background: rgba(157, 229, 255, 0.25);
-            border-color: rgba(157, 229, 255, 0.5);
+            background: rgba(0,255,255, 0.25);
+            border-color: rgba(0,255,255, 0.5);
         }
 
         .nt-wallpaper-btn i {
@@ -3156,7 +3157,7 @@
         }
 
         .site-info-icon.neutral {
-            background: rgba(157, 229, 255, .12);
+            background: rgba(0,255,255, .12);
             color: var(--ac);
         }
 
@@ -3540,7 +3541,7 @@
             background: var(--surface2);
         }
         .locale-dropdown-option.selected {
-            background: rgba(157, 229, 255, 0.15);
+            background: rgba(0,255,255, 0.15);
             color: var(--ac);
         }
 
@@ -3631,8 +3632,8 @@
         }
 
         .settings-engine-btn.active {
-            border-color: rgba(157, 229, 255, 0.45);
-            background: rgba(157, 229, 255, 0.08);
+            border-color: rgba(0,255,255, 0.45);
+            background: rgba(0,255,255, 0.08);
             color: var(--ac);
         }
 
@@ -3783,7 +3784,7 @@
         }
 
         .settings-nav-item.active {
-            background: rgba(157, 229, 255, 0.1);
+            background: rgba(0,255,255, 0.1);
             color: var(--ac);
         }
 
@@ -4625,9 +4626,9 @@
         }
 
         .nt-engine-dropdown button.active {
-            background: rgba(157, 229, 255, 0.1);
+            background: rgba(0,255,255, 0.1);
             color: var(--ac);
-            border-color: rgba(157, 229, 255, 0.2);
+            border-color: rgba(0,255,255, 0.2);
         }
 
         
@@ -4652,6 +4653,43 @@
             pointer-events: none;
             z-index: 1;
         }
+    </style>
+    <style id="deltaGamesTheme">
+        /* ═══════════════ Delta Games theme ═══════════════ */
+        html:not([data-skin]) body {
+            background:
+                radial-gradient(900px 480px at 6% -12%, rgba(0,255,255,.12), transparent 60%),
+                radial-gradient(900px 480px at 98% -10%, rgba(255,0,255,.12), transparent 60%),
+                var(--bg0);
+        }
+        html:not([data-skin]) .titlebar {
+            border-bottom: 1px solid transparent;
+            border-image: var(--dg-grad) 1;
+        }
+        html:not([data-skin]) .tab.active {
+            border-color: var(--ac);
+            box-shadow: 0 0 14px rgba(0,255,255,.2), 0 0 22px rgba(255,0,255,.1);
+        }
+        html:not([data-skin]) .omnibox:focus-within {
+            border-color: #00ffff;
+            box-shadow: 0 0 0 1px #00ffff, 0 0 18px rgba(255,0,255,.25);
+        }
+        .nt-overlay {
+            background:
+                radial-gradient(1100px 600px at 12% 0%, rgba(0,255,255,.20), transparent 58%),
+                radial-gradient(1000px 560px at 92% 100%, rgba(255,0,255,.18), transparent 60%),
+                linear-gradient(180deg, rgba(2,2,5,.80), rgba(3,3,7,.95));
+        }
+        .nt-brand { color: #00ffff; text-shadow: 0 0 30px rgba(0,255,255,.32); }
+        .nt-brand .dg-w1 { color: #00ffff; }
+        .nt-brand .dg-w2 { color: #ff00ff; text-shadow: 0 0 30px rgba(255,0,255,.35); }
+        .nt-brand .dg-logo {
+            width: .95em; height: .95em; flex: none; border-radius: 22%;
+            filter: drop-shadow(0 0 12px rgba(0,255,255,.35)) drop-shadow(0 0 18px rgba(255,0,255,.3));
+        }
+        #ntSearchBtn, #tutorialNext, .omni-btn.go { background: var(--dg-grad) !important; color: #000 !important; }
+        #ntGithubBtn, #ntDiscordBtn { display: none !important; }
+        #gustUpdateToast { display: none !important; }
     </style>
     <style id="skinStyles">
         /* ═══════════════ Browser skins (mask GUST as another browser) ═══════════════ */
@@ -5022,11 +5060,11 @@
         .sp-body { flex: 1; }
         .sp-side { position: absolute; left: 0; top: 0; bottom: 0; width: 9px; }
         /* default GUST preview */
-        .skin-prev.sk-default { background: #0d0f12; }
-        .sk-default .sp-tab { background: #181c21; border: 1px solid #9de5ff; border-radius: 4px; width: 40px; height: 13px; align-self: center; }
+        .skin-prev.sk-default { background: #030306; }
+        .sk-default .sp-tab { background: #09090f; border: 1px solid #00ffff; border-radius: 4px; width: 40px; height: 13px; align-self: center; }
         .sk-default .sp-tab.sp-inactive { border-color: transparent; background: rgba(255,255,255,.08); opacity: 1; width: 36px; }
-        .sk-default .sp-bar { background: #181c21; border-top: 1px solid #4f5963; }
-        .sk-default .sp-omni { background: #252b33; }
+        .sk-default .sp-bar { background: #09090f; border-top: 1px solid #2c2c4a; }
+        .sk-default .sp-omni { background: #15151f; }
         .sk-default .sp-dot { background: #7d8a98; }
         .sk-default .sp-body { background: #10141a; }
         /* chrome preview */
@@ -5065,8 +5103,8 @@
         .sk-gx .sp-dot { background: #fa1e4e; }
         .sk-gx .sp-body { background: #12101a; }
         /* gust+ preview */
-        .skin-prev.sk-plus { background: linear-gradient(160deg, #1c1730 0%, #0d0f12 65%); }
-        .sk-plus .sp-tab { background: linear-gradient(90deg, #9de5ff, #c9a2ff); border-radius: 7px 7px 0 0; }
+        .skin-prev.sk-plus { background: linear-gradient(160deg, #1c1730 0%, #030306 65%); }
+        .sk-plus .sp-tab { background: linear-gradient(90deg, #00ffff, #c9a2ff); border-radius: 7px 7px 0 0; }
         .sk-plus .sp-bar { background: #181425; }
         .sk-plus .sp-omni { background: #241f38; }
         .sk-plus .sp-dot { background: #c9a2ff; }
@@ -6098,7 +6136,7 @@
         #extPopupHost { position: fixed; inset: 0; z-index: 100003; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.58); backdrop-filter: blur(4px); padding: 24px; }
         #extPopupHost.open { display: flex; }
         #extPopupHost .ext-page-modal { display: flex; flex-direction: column; width: min(880px, 92vw); height: min(82vh, 720px); background: var(--bg2, #22252d); color: var(--tx, #e6e6e6); border: 1px solid var(--bd, rgba(255,255,255,.14)); border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.6); overflow: hidden; font-family: var(--ui); }
-        #extPopupHost .ext-page-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--bg1, #181c21); border-bottom: 1px solid var(--bd, rgba(255,255,255,.1)); flex-shrink: 0; }
+        #extPopupHost .ext-page-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--bg1, #09090f); border-bottom: 1px solid var(--bd, rgba(255,255,255,.1)); flex-shrink: 0; }
         #extPopupHost .ext-page-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         #extPopupHost .ext-page-url { flex: 1; min-width: 0; font-size: 11px; font-family: var(--mono, monospace); color: var(--tx3, #8b8f96); background: var(--bg0, rgba(0,0,0,.22)); padding: 4px 9px; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         #extPopupHost .ext-page-close { border: none; background: transparent; color: var(--tx2, #aaa); cursor: pointer; width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; font-size: 18px; line-height: 1; flex-shrink: 0; }
@@ -6107,26 +6145,26 @@
         #extPopupHost .ext-page-body iframe { display: block; width: 100% !important; height: 100% !important; border: 0; }
 
         /* ── GUST-native extension store ── */
-        #extStorePage { display: none; position: absolute; inset: 0; z-index: 50; overflow-y: auto; background: var(--bg0, #0d0f12); color: var(--tx, #e6e6e6); font-family: var(--ui); }
+        #extStorePage { display: none; position: absolute; inset: 0; z-index: 50; overflow-y: auto; background: var(--bg0, #030306); color: var(--tx, #e6e6e6); font-family: var(--ui); }
         #extStorePage .xs-wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 60px; }
         #extStorePage .xs-head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
         #extStorePage .xs-logo { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--ac, #4f8cff), var(--ac2, #8ab4f8)); display: grid; place-items: center; color: #0b1015; font-size: 19px; flex-shrink: 0; }
         #extStorePage .xs-title { font-size: 20px; font-weight: 700; }
         #extStorePage .xs-title small { display: block; font-size: 12px; font-weight: 400; color: var(--tx3, #8b8f96); margin-top: 2px; }
         #extStorePage .xs-searchrow { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-        #extStorePage .xs-search { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 8px; background: var(--bg1, #181c21); border: 1px solid var(--bd, #252b33); border-radius: 10px; padding: 0 12px; height: 42px; }
+        #extStorePage .xs-search { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 8px; background: var(--bg1, #09090f); border: 1px solid var(--bd, #15151f); border-radius: 10px; padding: 0 12px; height: 42px; }
         #extStorePage .xs-search input { flex: 1; background: transparent; border: none; outline: none; color: var(--tx); font-size: 14px; font-family: var(--ui); }
         #extStorePage .xs-search i { color: var(--tx3); }
-        #extStorePage .xs-btn { height: 42px; padding: 0 16px; border: 1px solid var(--bd, #252b33); background: var(--bg1, #181c21); color: var(--tx); border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
-        #extStorePage .xs-btn:hover { background: var(--surface2, #252b33); }
+        #extStorePage .xs-btn { height: 42px; padding: 0 16px; border: 1px solid var(--bd, #15151f); background: var(--bg1, #09090f); color: var(--tx); border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+        #extStorePage .xs-btn:hover { background: var(--surface2, #15151f); }
         #extStorePage .xs-btn.primary { background: var(--ac, #4f8cff); border-color: var(--ac, #4f8cff); color: #fff; }
         #extStorePage .xs-note { font-size: 12px; color: var(--tx3, #8b8f96); margin: 6px 2px 18px; line-height: 1.5; }
         #extStorePage .xs-note a { color: var(--ac, #8ab4f8); cursor: pointer; text-decoration: underline; }
         #extStorePage .xs-sec { font-size: 13px; font-weight: 600; color: var(--tx2, #b6bcc4); margin: 24px 2px 12px; text-transform: uppercase; letter-spacing: .04em; }
         #extStorePage .xs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-        #extStorePage .xs-card { background: var(--bg1, #181c21); border: 1px solid var(--bd, #252b33); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+        #extStorePage .xs-card { background: var(--bg1, #09090f); border: 1px solid var(--bd, #15151f); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
         #extStorePage .xs-card-top { display: flex; align-items: flex-start; gap: 11px; }
-        #extStorePage .xs-ico { width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0; object-fit: contain; background: var(--bg0, #0d0f12); display: grid; place-items: center; color: var(--tx3); }
+        #extStorePage .xs-ico { width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0; object-fit: contain; background: var(--bg0, #030306); display: grid; place-items: center; color: var(--tx3); }
         #extStorePage .xs-ico img { width: 40px; height: 40px; border-radius: 9px; object-fit: contain; }
         #extStorePage .xs-cname { font-size: 14px; font-weight: 600; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
         #extStorePage .xs-cmeta { font-size: 11px; color: var(--tx3, #8b8f96); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -6135,12 +6173,12 @@
         #extStorePage .xs-add:hover { filter: brightness(1.08); }
         #extStorePage .xs-add.installed { background: var(--ok, #2ecc71); }
         #extStorePage .xs-add:disabled { opacity: .7; cursor: default; }
-        #extStorePage .xs-open { height: 32px; padding: 0 10px; border: 1px solid var(--bd, #252b33); border-radius: 7px; background: transparent; color: var(--tx2); font-size: 12px; cursor: pointer; }
-        #extStorePage .xs-open:hover { background: var(--surface2, #252b33); color: var(--tx); }
+        #extStorePage .xs-open { height: 32px; padding: 0 10px; border: 1px solid var(--bd, #15151f); border-radius: 7px; background: transparent; color: var(--tx2); font-size: 12px; cursor: pointer; }
+        #extStorePage .xs-open:hover { background: var(--surface2, #15151f); color: var(--tx); }
         #extStorePage .xs-empty { padding: 30px; text-align: center; color: var(--tx3, #8b8f96); font-size: 13px; }
         #extStorePage .xs-spin { display: inline-block; animation: xs-rot 1s linear infinite; }
         @keyframes xs-rot { to { transform: rotate(360deg); } }
-        #extStorePage .xs-inst-row { display: flex; align-items: center; gap: 11px; background: var(--bg1, #181c21); border: 1px solid var(--bd, #252b33); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+        #extStorePage .xs-inst-row { display: flex; align-items: center; gap: 11px; background: var(--bg1, #09090f); border: 1px solid var(--bd, #15151f); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
         #extStorePage .xs-inst-row .xs-ico { width: 30px; height: 30px; }
         #extStorePage .xs-inst-row .xs-ico img { width: 30px; height: 30px; }
 
@@ -6152,8 +6190,8 @@
             z-index: 99999;
             width: 360px;
             max-width: calc(100vw - 32px);
-            background: var(--bg1, #181c21);
-            border: 1px solid var(--bd, #4f5963);
+            background: var(--bg1, #09090f);
+            border: 1px solid var(--bd, #2c2c4a);
             border-radius: 14px;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
             padding: 14px 16px;
@@ -6178,9 +6216,9 @@
             width: 28px;
             height: 28px;
             border-radius: 8px;
-            background: rgba(157, 229, 255, 0.12);
-            border: 1px solid rgba(157, 229, 255, 0.25);
-            color: var(--ac, #9de5ff);
+            background: rgba(0,255,255, 0.12);
+            border: 1px solid rgba(0,255,255, 0.25);
+            color: var(--ac, #00ffff);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -6220,9 +6258,9 @@
         .gust-update-sha {
             font-family: var(--mono);
             font-size: 11px;
-            color: var(--ac, #9de5ff);
-            background: rgba(157, 229, 255, 0.08);
-            border: 1px solid rgba(157, 229, 255, 0.2);
+            color: var(--ac, #00ffff);
+            background: rgba(0,255,255, 0.08);
+            border: 1px solid rgba(0,255,255, 0.2);
             border-radius: 4px;
             padding: 1px 5px;
             margin-right: 4px;
@@ -6249,7 +6287,7 @@
             height: 32px;
             border: none;
             border-radius: 8px;
-            background: var(--ac, #9de5ff);
+            background: var(--ac, #00ffff);
             color: #0b1015;
             font-weight: 700;
             font-size: 12.5px;
@@ -6265,9 +6303,9 @@
         .gust-update-btn-secondary {
             height: 32px;
             padding: 0 10px;
-            border: 1px solid var(--bd, #4f5963);
+            border: 1px solid var(--bd, #2c2c4a);
             border-radius: 8px;
-            background: var(--bg2, #1c2026);
+            background: var(--bg2, #0d0d15);
             color: var(--tx2, #b8c4d0);
             font-size: 12px;
             font-weight: 500;
@@ -6279,7 +6317,7 @@
             transition: background 0.12s, color 0.12s;
         }
         .gust-update-btn-secondary:hover {
-            background: var(--bg3, #252b33);
+            background: var(--bg3, #15151f);
             color: var(--tx, #f0f4f8);
         }
 
@@ -6401,7 +6439,7 @@
                 border-color: var(--bd2);
             }
             .gust-noscript-steps {
-                background: #252b33;
+                background: #15151f;
                 border-radius: 10px;
                 padding: 18px 20px;
                 text-align: left;
@@ -6410,7 +6448,7 @@
             .gust-noscript-steps p {
                 font-size: 13px;
                 font-weight: 600;
-                color: #9de5ff;
+                color: #00ffff;
                 margin-bottom: 10px;
             }
             .gust-noscript-steps ol {
@@ -6426,7 +6464,7 @@
                 line-height: 1.6;
             }
             .gust-noscript-alt a {
-                color: #9de5ff;
+                color: #00ffff;
             }
         </style>
         <span id="limited-mode"></span>
@@ -6438,11 +6476,11 @@
                 </div>
                 <div class="gust-noscript-title">Woah there!</div>
                 <div class="gust-noscript-body">
-                    GUST needs JavaScript to run. It looks like JavaScript is currently
+                    Delta Games needs JavaScript to run. It looks like JavaScript is currently
                     disabled, possibly because this file is being opened as a
-                    <code style="background:#252b33;padding:1px 5px;border-radius:4px;font-size:12px;">file://</code>
+                    <code style="background:#15151f;padding:1px 5px;border-radius:4px;font-size:12px;">file://</code>
                     or
-                    <code style="background:#252b33;padding:1px 5px;border-radius:4px;font-size:12px;">file:///</code>
+                    <code style="background:#15151f;padding:1px 5px;border-radius:4px;font-size:12px;">file:///</code>
                     URL and your browser has JavaScript blocked for local files.
                 </div>
                 <div class="overlay-err-btns">
@@ -6527,7 +6565,7 @@
                     <i class="fas fa-lock" id="securityIcon"></i>
                     <span id="securityText"></span>
                 </div>
-                <input type="text" class="url-input" id="url" value="gust://newtab" spellcheck="false"
+                <input type="text" class="url-input" id="url" value="deltagames://newtab" spellcheck="false"
                     autocomplete="off" placeholder="Search or enter address">
                 <div id="omniSuggest" style="display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--bg2);border:1px solid var(--bd);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.45);z-index:9999;max-height:320px;overflow-y:auto;padding:4px;"></div>
                 <span class="omni-drop-hint" id="omniDropHint">
@@ -6564,7 +6602,7 @@
             </button>
             <!-- Removed duplicate findBtn from toolbar -->
 
-            <button class="tool-btn" id="aiBtn" title="Toggle GUST Assistant (Alt+A)">
+            <button class="tool-btn" id="aiBtn" title="Toggle Delta Games Assistant (Alt+A)">
                 <i class="fas fa-wand-magic-sparkles"></i>
             </button>
 
@@ -6618,8 +6656,8 @@
                         style="left:76px;right:auto;">
                         <i class="fab fa-github"></i>
                     </button>
-                    <button class="nt-wallpaper-btn" id="ntDiscordBtn" title="Join GUST on Discord"
-                        style="left:132px;right:auto;" aria-label="Join GUST on Discord">
+                    <button class="nt-wallpaper-btn" id="ntDiscordBtn" title="Join Delta Games on Discord"
+                        style="left:132px;right:auto;" aria-label="Join Delta Games on Discord">
                         <i class="fab fa-discord"></i>
                     </button>
                     <button class="nt-wallpaper-btn" id="ntWallpaperBtn" title="Change background"
@@ -6630,7 +6668,7 @@
                     
                     <div id="gustCredit"
                         style="position:absolute; bottom:20px; right:24px; z-index:10; color:rgba(255,255,255,1); font-size:18px; font-weight:600; font-family:var(--ui); display:flex; align-items:center; gap:5px; pointer-events:none; user-select:none; text-shadow:0 1px 4px rgba(0,0,0,0.6); letter-spacing:0.02em;">
-                        Made with <i class="fas fa-heart" style="color:#ff6b8a; font-size:15px;"></i> by Nautilus Labs
+                        Made with <i class="fas fa-heart" style="color:#ff00ff; font-size:15px;"></i> by Delta Games
                     </div>
 
                     <div class="nt-content">
@@ -6639,17 +6677,17 @@
                             <div class="nt-time" id="ntTime" style="display:flex;align-items:center;gap:12px;">--:-- <i id="ntTimeIcon" class="fas fa-moon" style="font-size:0.85em;color:var(--ac);"></i></div>
                         </div>
                         <div class="nt-brand" style="position:relative;">
-                            <i class="fas fa-wind gust-icon-anim" style="margin-right: -4px;"></i>
+                            <svg class="gust-icon-anim dg-logo" viewBox="0 0 7 7" aria-hidden="true"><defs><linearGradient id="dgLogoG" gradientUnits="userSpaceOnUse" x1="1" y1="0" x2="6" y2="0"><stop offset="0" stop-color="#00ffff"/><stop offset="1" stop-color="#ff00ff"/></linearGradient></defs><rect width="7" height="7" rx="0.9" fill="#000"/><path fill="url(#dgLogoG)" d="M1 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1z"/></svg>
                             <span style="letter-spacing: 3px; display:inline-flex;">
-                                <span class="gust-letter-G">G</span><span class="gust-letter-U">U</span><span class="gust-letter-S">S</span><span class="gust-letter-T">T</span>
+                                <span class="gust-letter-G dg-w1">DELTA</span><span class="gust-letter-U">&nbsp;</span><span class="gust-letter-S dg-w2">GAMES</span><span class="gust-letter-T"></span>
                             </span>
                             <span class="gust-badge-anim" style="
                                 font-size: 11px;
                                 font-weight: 700;
                                 letter-spacing: 0.05em;
                                 color: var(--ac);
-                                background: rgba(157,229,255,0.10);
-                                border: 1px solid rgba(157,229,255,0.35);
+                                background: rgba(0,255,255,0.10);
+                                border: 1px solid rgba(0,255,255,0.35);
                                 border-radius: 6px;
                                 padding: 2px 7px;
                                 margin-left: 10px;
@@ -6659,7 +6697,7 @@
                                 position: relative;
                                 top: -16px;
                                 margin-left: -3px;
-                            ">v4.0</span>
+                            ">BROWSER</span>
                         </div>
                         <div class="nt-search">
                             <div class="nt-search-engine" id="ntEngine">
@@ -6715,7 +6753,7 @@
                     <div class="adblock-header">
                         <div class="adblock-title">
                             <i class="fas fa-shield-halved" style="color: var(--ac);"></i>
-                            <span>Gust Adblock</span>
+                            <span>Delta Games Adblock</span>
                         </div>
                         <button id="adblockCloseBtn"
                             style="background:none; border:none; color:var(--tx2); cursor:pointer;">
@@ -6996,7 +7034,7 @@
                 <div class="gust-update-toast" id="gustUpdateToast" role="status" aria-live="polite">
                     <div class="gust-update-head">
                         <div class="gust-update-icon"><i class="fas fa-cloud-arrow-down"></i></div>
-                        <div class="gust-update-title">GUST Update Available</div>
+                        <div class="gust-update-title">Delta Games Update Available</div>
                         <button class="gust-update-close" id="gustUpdateDismissBtn" title="Dismiss"><i class="fas fa-xmark"></i></button>
                     </div>
                     <div class="gust-update-meta" id="gustUpdateMeta"></div>
@@ -7018,7 +7056,7 @@
                 
                 <div class="newtab" id="settingsPage" style="display:none;">
                     <div class="nt-bg"
-                        style="background: linear-gradient(135deg, #0d0f12 0%, #1a1f2e 50%, #0d0f12 100%);"></div>
+                        style="background: linear-gradient(135deg, #030306 0%, #1a1f2e 50%, #030306 100%);"></div>
                     <div class="nt-overlay"
                         style="background: linear-gradient(180deg, rgba(20,23,27,0.85), rgba(13,15,18,0.95));">
                     </div>
@@ -7572,7 +7610,7 @@
                                         <div class="settings-switch-row">
                                             <div>
                                                 <div class="settings-switch-label">Start in fullscreen</div>
-                                                <div class="settings-hint">Automatically enter fullscreen on your first click or keypress after opening Gust.</div>
+                                                <div class="settings-hint">Automatically enter fullscreen on your first click or keypress after opening Delta Games.</div>
                                             </div>
                                             <div class="settings-switch" id="settingsAutoFullscreenSwitch">
                                                 <div class="settings-switch-track">
@@ -7589,7 +7627,7 @@
                                 <div class="settings-card">
                                     <div class="settings-card-head"><i class="fas fa-mask"></i> Browser Skin</div>
                                     <div class="settings-card-body">
-                                        <div class="settings-hint" style="margin-bottom:14px;">Disguise GUST as another
+                                        <div class="settings-hint" style="margin-bottom:14px;">Disguise Delta Games as another
                                             browser. Tabs, toolbar, menus and browser-specific extras are all
                                             re-dressed to match the real thing.</div>
                                         <div class="skin-tile-grid" id="skinTileGrid">
@@ -7599,7 +7637,7 @@
                                                     <div class="sp-bar"><span class="sp-dot"></span><span class="sp-dot"></span><span class="sp-omni"></span><span class="sp-dot"></span></div>
                                                     <div class="sp-body"></div>
                                                 </div>
-                                                <div class="skin-tile-name"><i class="fas fa-wind" style="color:#9de5ff;"></i><span>GUST</span><span class="skin-tile-check"><i class="fas fa-check"></i></span></div>
+                                                <div class="skin-tile-name"><i class="fas fa-gamepad" style="color:#00ffff;"></i><span>Delta Games</span><span class="skin-tile-check"><i class="fas fa-check"></i></span></div>
                                             </button>
                                             <button class="skin-tile" data-skinval="chrome">
                                                 <div class="skin-prev sk-chrome">
@@ -7647,10 +7685,10 @@
                                                     <div class="sp-bar"><span class="sp-dot"></span><span class="sp-dot"></span><span class="sp-omni"></span><span class="sp-dot"></span></div>
                                                     <div class="sp-body"></div>
                                                 </div>
-                                                <div class="skin-tile-name"><i class="fas fa-wand-magic-sparkles" style="color:#c9a2ff;"></i><span>GUST+</span><span class="skin-tile-check"><i class="fas fa-check"></i></span></div>
+                                                <div class="skin-tile-name"><i class="fas fa-wand-magic-sparkles" style="color:#c9a2ff;"></i><span>Delta Games+</span><span class="skin-tile-check"><i class="fas fa-check"></i></span></div>
                                             </button>
                                         </div>
-                                        <div class="settings-hint" style="margin-top:12px;">*A note on GUST+. By default, GUST+ is identical to regular GUST. However, GUST+ allows you to hand pick tab styles, sidebars, home screens, and more from whichever skin does it best, then paint the whole thing in custom colors. Tune it below.</div>
+                                        <div class="settings-hint" style="margin-top:12px;">*A note on Delta Games+. By default, Delta Games+ is identical to regular Delta Games. However, Delta Games+ allows you to hand pick tab styles, sidebars, home screens, and more from whichever skin does it best, then paint the whole thing in custom colors. Tune it below.</div>
                                     </div>
                                 </div>
 
@@ -7693,15 +7731,15 @@
                                 </div>
 
                                 <div class="settings-card" id="plusStudioCard">
-                                    <div class="settings-card-head"><i class="fas fa-wand-magic-sparkles"></i> GUST+ Studio</div>
+                                    <div class="settings-card-head"><i class="fas fa-wand-magic-sparkles"></i> Delta Games+ Studio</div>
                                     <div class="settings-card-body">
                                         <div class="settings-hint" style="margin-bottom:14px;">Build your own browser.
                                             Every row borrows that piece from a real mask — mix Chrome's tabs with
                                             Brave's toolbar and a Zen sidebar, or anything else. Touching any control
-                                            switches you to the GUST+ mask.</div>
+                                            switches you to the Delta Games+ mask.</div>
                                         <div class="plus-row"><span class="plus-row-label">Color theme</span>
                                             <div class="plus-seg" data-pluspart="theme">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-gamepad" style="color:#00ffff;"></i>Delta Games</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -7710,7 +7748,7 @@
                                         </div>
                                         <div class="plus-row"><span class="plus-row-label">Tab strip</span>
                                             <div class="plus-seg" data-pluspart="tabs">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-gamepad" style="color:#00ffff;"></i>Delta Games</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -7719,7 +7757,7 @@
                                         </div>
                                         <div class="plus-row"><span class="plus-row-label">Toolbar</span>
                                             <div class="plus-seg" data-pluspart="nav">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-gamepad" style="color:#00ffff;"></i>Delta Games</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -7728,7 +7766,7 @@
                                         </div>
                                         <div class="plus-row"><span class="plus-row-label">Address bar</span>
                                             <div class="plus-seg" data-pluspart="omni">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-gamepad" style="color:#00ffff;"></i>Delta Games</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -7737,7 +7775,7 @@
                                         </div>
                                         <div class="plus-row"><span class="plus-row-label">Browser menu</span>
                                             <div class="plus-seg" data-pluspart="menu">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-gamepad" style="color:#00ffff;"></i>Delta Games</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -7746,7 +7784,7 @@
                                         </div>
                                         <div class="plus-row"><span class="plus-row-label">Home screen</span>
                                             <div class="plus-seg" data-pluspart="home">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-gamepad" style="color:#00ffff;"></i>Delta Games</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -7771,17 +7809,17 @@
                                 </div>
 
                                 <div class="settings-card" id="plusModsCard">
-                                    <div class="settings-card-head"><i class="fas fa-toggle-on"></i> GUST+ Toolbar &amp; Modules</div>
+                                    <div class="settings-card-head"><i class="fas fa-toggle-on"></i> Delta Games+ Toolbar &amp; Modules</div>
                                     <div class="settings-card-body">
                                         <div class="settings-hint" style="margin-bottom:10px;">Every button and extra is
                                             its own switch — strip the toolbar to nothing or turn everything on at once.
-                                            Applies while the GUST+ mask is active.</div>
+                                            Applies while the Delta Games+ mask is active.</div>
                                         <div class="plus-mod-grid" id="plusModGrid"></div>
                                     </div>
                                 </div>
 
                                 <div class="settings-card" id="plusColorCard">
-                                    <div class="settings-card-head"><i class="fas fa-palette"></i> GUST+ Color Lab</div>
+                                    <div class="settings-card-head"><i class="fas fa-palette"></i> Delta Games+ Color Lab</div>
                                     <div class="settings-card-body">
                                         <div class="settings-hint" style="margin-bottom:12px;">Repaint anything. Core
                                             palette drives the whole UI; below it, every color the borrowed parts
@@ -7799,7 +7837,7 @@
                                 </div>
 
                                 <div class="settings-card" id="plusShapeCard">
-                                    <div class="settings-card-head"><i class="fas fa-shapes"></i> GUST+ Shape &amp; Type</div>
+                                    <div class="settings-card-head"><i class="fas fa-shapes"></i> Delta Games+ Shape &amp; Type</div>
                                     <div class="settings-card-body">
                                         <div class="plus-slider-row"><span class="plus-row-label">Corner radius</span>
                                             <input type="range" class="settings-slider" id="plusRadius" min="0" max="24" step="1" value="8">
@@ -8172,7 +8210,7 @@
                                 </div>
                             </div>
                             <div class="settings-section" data-section="about" style="display:none;">
-                                <div class="settings-card">
+                                <div class="settings-card" style="display:none">
                                     <div class="settings-card-head"><i class="fas fa-cloud-arrow-down"></i> Updates</div>
                                     <div class="settings-card-body">
                                         <div class="settings-switch-row">
@@ -8197,7 +8235,7 @@
                                     </div>
                                 </div>
                                 <div class="settings-card">
-                                    <div class="settings-card-head"><i class="fas fa-info-circle"></i> About Gust
+                                    <div class="settings-card-head"><i class="fas fa-info-circle"></i> About Delta Games
                                     </div>
                                     <div class="settings-card-body">
                                         <div
@@ -8216,11 +8254,11 @@
                                                             The team behind GUST
                                                         </div>
                                                         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding-left:2px;">
-                                                            <a href="https://github.com/nautilus-os" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(157,229,255,0.08);border:1px solid rgba(157,229,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">Nautilus Labs <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">:</span>
-                                                            <a href="https://github.com/dinguschan-owo" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(157,229,255,0.08);border:1px solid rgba(157,229,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">dinguschan <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">,</span>
-                                                            <a href="https://github.com/x8rr" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(157,229,255,0.08);border:1px solid rgba(157,229,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">xor <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">,</span>
-                                                            <a href="https://github.com/CompactAIOfficial" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(157,229,255,0.08);border:1px solid rgba(157,229,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">lanefiedler <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">, and</span>
-                                                            <a href="https://github.com/jaysyrk" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(157,229,255,0.08);border:1px solid rgba(157,229,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">jayy <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a>
+                                                            <a href="https://github.com/nautilus-os" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(0,255,255,0.08);border:1px solid rgba(0,255,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">Nautilus Labs <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">:</span>
+                                                            <a href="https://github.com/dinguschan-owo" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(0,255,255,0.08);border:1px solid rgba(0,255,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">dinguschan <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">,</span>
+                                                            <a href="https://github.com/x8rr" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(0,255,255,0.08);border:1px solid rgba(0,255,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">xor <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">,</span>
+                                                            <a href="https://github.com/CompactAIOfficial" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(0,255,255,0.08);border:1px solid rgba(0,255,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">lanefiedler <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">, and</span>
+                                                            <a href="https://github.com/jaysyrk" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(0,255,255,0.08);border:1px solid rgba(0,255,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">jayy <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a>
                                                         </div>
                                                     </div>
                                                     <div>
@@ -8313,7 +8351,7 @@
                                                 <div class="settings-switch-label">Log retries</div>
                                                 <div class="settings-hint">All fallback retry attempts are always written to the request log, including which WISP server was used.</div>
                                             </div>
-                                            <div style="display:flex;align-items:center;padding:4px 8px;background:rgba(157,229,255,0.07);border:1px solid rgba(157,229,255,0.18);border-radius:6px;font-size:11px;font-family:var(--mono);color:var(--ac);white-space:nowrap;flex-shrink:0;">always on</div>
+                                            <div style="display:flex;align-items:center;padding:4px 8px;background:rgba(0,255,255,0.07);border:1px solid rgba(0,255,255,0.18);border-radius:6px;font-size:11px;font-family:var(--mono);color:var(--ac);white-space:nowrap;flex-shrink:0;">always on</div>
                                         </div>
                                     </div>
                                 </div>
@@ -8341,7 +8379,7 @@
                                         <div class="settings-switch-row" style="align-items:center;">
                                             <div>
                                                 <div class="settings-switch-label">Max retry attempts (main)</div>
-                                                <div class="settings-hint">How many times Gust retries on the primary WISP server before switching to the fallback.</div>
+                                                <div class="settings-hint">How many times Delta Games retries on the primary WISP server before switching to the fallback.</div>
                                             </div>
                                             <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
                                                 <button class="settings-btn-icon" id="mainRetryMinus" title="Decrease"><i class="fas fa-minus"></i></button>
@@ -8352,7 +8390,7 @@
                                         <div class="settings-switch-row" style="align-items:center; margin-top:12px;">
                                             <div>
                                                 <div class="settings-switch-label">Max retry attempts (fallback)</div>
-                                                <div class="settings-hint">How many times Gust will attempt the fallback WISP before giving up and showing an error.</div>
+                                                <div class="settings-hint">How many times Delta Games will attempt the fallback WISP before giving up and showing an error.</div>
                                             </div>
                                             <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
                                                 <button class="settings-btn-icon" id="fallbackRetryMinus" title="Decrease"><i class="fas fa-minus"></i></button>
@@ -8416,7 +8454,7 @@
                                         <div class="settings-switch-row" style="align-items:center;">
                                             <div>
                                                 <div class="settings-switch-label">Parallel script and module processing</div>
-                                                <div class="settings-hint">Maximum number of JavaScript and module tasks processed at once. All discovered scripts and modules are still routed through GUST. Higher values use more memory and network capacity. Default: 16.</div>
+                                                <div class="settings-hint">Maximum number of JavaScript and module tasks processed at once. All discovered scripts and modules are still routed through Delta Games. Higher values use more memory and network capacity. Default: 16.</div>
                                             </div>
                                             <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
                                                 <button class="settings-btn-icon" id="scriptConcurrencyMinus" title="Decrease"><i class="fas fa-minus"></i></button>
@@ -8463,7 +8501,7 @@
                                         <div class="settings-switch-row">
                                             <div>
                                                 <div class="settings-switch-label">Auto-download unknown files</div>
-                                                <div class="settings-hint">When Gust receives a file it can't display (e.g. .zip, .exe), automatically trigger a browser download instead of showing an error page.</div>
+                                                <div class="settings-hint">When Delta Games receives a file it can't display (e.g. .zip, .exe), automatically trigger a browser download instead of showing an error page.</div>
                                             </div>
                                             <div class="settings-switch" id="mediaDownloadSwitch">
                                                 <div class="settings-switch-track"><div class="settings-switch-thumb"></div></div>
@@ -8562,9 +8600,9 @@
                     position:absolute;
                     pointer-events:none;
                     z-index:50;
-                    outline:2px solid var(--ac,#9de5ff);
+                    outline:2px solid var(--ac,#00ffff);
                     outline-offset:0px;
-                    box-shadow:0 0 0 4px rgba(157,229,255,0.25), inset 0 0 0 9999px rgba(157,229,255,0.20);
+                    box-shadow:0 0 0 4px rgba(0,255,255,0.25), inset 0 0 0 9999px rgba(0,255,255,0.20);
                     border-radius:2px;
                     transition:top .16s cubic-bezier(.2,.8,.2,1),left .16s cubic-bezier(.2,.8,.2,1),width .16s cubic-bezier(.2,.8,.2,1),height .16s cubic-bezier(.2,.8,.2,1);
                 "></div>
@@ -10025,10 +10063,10 @@ if(token){ $('#tok').value=token; start(); }
             <div class="ai-sidebar hidden" id="aiSidebar">
                 <div class="ai-panel-resize-handle" id="aiResizeHandle"></div>
                 <div class="ai-sidebar-head">
-                    <span class="ai-sidebar-title">GUST Assistant <span style="font-size:10px;font-weight:700;color:#ff4444;margin-left:4px;">[experimental]</span></span>
+                    <span class="ai-sidebar-title">Delta Games Assistant <span style="font-size:10px;font-weight:700;color:#ff4444;margin-left:4px;">[experimental]</span></span>
                     <div style="display:flex;align-items:center;gap:12px;margin-left:auto;font-size:13px;color:var(--tx2);user-select:none;">
                         <span>Page Context</span>
-                        <div class="settings-switch" id="aiContextToggle" title="Let GUST Assistant read page content, URL, and title">
+                        <div class="settings-switch" id="aiContextToggle" title="Let Delta Games Assistant read page content, URL, and title">
                             <div class="settings-switch-track"><div class="settings-switch-thumb"></div></div>
                         </div>
                     </div>
@@ -10039,7 +10077,7 @@ if(token){ $('#tok').value=token; start(); }
                             <div class="ai-welcome-icon">
                                 <i class="fas fa-wand-magic-sparkles" style="color:var(--ac);opacity:1;font-size:28px;"></i>
                             </div>
-                            <h3>GUST Assistant</h3>
+                            <h3>Delta Games Assistant</h3>
                             <p>Ask questions about the page you're browsing, get help with site content, or just chat.</p>
                         </div>
                     </div>
@@ -10048,7 +10086,7 @@ if(token){ $('#tok').value=token; start(); }
                             <span class="ai-rate-status" id="aiRateStatus" aria-live="polite">Pollinations applies free-tier rate limits per anonymous IP. Next free reply is available now.</span>
                         </div>
                         <div class="ai-permission-bar" id="aiPermissionBar">
-                            <span>Allow GUST Assistant to access this page's content, URL, and title?</span>
+                            <span>Allow Delta Games Assistant to access this page's content, URL, and title?</span>
                             <div class="perm-btns">
                             <button class="perm-check" id="permAllow" title="Allow"><i class="fas fa-check"></i></button>
                             <button class="perm-x" id="permDeny" title="Deny"><i class="fas fa-times"></i></button>
@@ -12859,11 +12897,11 @@ window._libcurlReady = true;
             let streamCount = 0;
             const streamFetchControllers = new Map();
             let idleTimer = null;
-            const HOME_INTERNAL = "gust://newtab";
+            const HOME_INTERNAL = "deltagames://newtab";
 
-            const SETTINGS_INTERNAL = "gust://settings";
-            const DISCORD_INTERNAL = "gust://discord";
-            const EXTSTORE_INTERNAL = "gust://extensions";
+            const SETTINGS_INTERNAL = "deltagames://settings";
+            const DISCORD_INTERNAL = "deltagames://discord";
+            const EXTSTORE_INTERNAL = "deltagames://extensions";
             // Find runs inside the (opaque-origin) frame; the parent drives it by
             // postMessage and only tracks the reported count/index. matches[] is kept
             // as an empty array so any stray legacy reference reads length 0, never throws.
@@ -12885,14 +12923,14 @@ window._libcurlReady = true;
             ]);
 
             function isSettingsPage(url) {
-                return url === SETTINGS_INTERNAL || (url && url.startsWith("gust://settings/"));
+                return url === SETTINGS_INTERNAL || (url && url.startsWith("deltagames://settings/"));
             }
 
             function isInvalidInternal(url) {
-                if (!url || !url.startsWith("gust://")) return false;
+                if (!url || !url.startsWith("deltagames://")) return false;
                 if (url === HOME_INTERNAL || url === SETTINGS_INTERNAL || url === DISCORD_INTERNAL) return false;
-                if (url.startsWith("gust://settings/")) {
-                    const section = url.replace("gust://settings/", "").split("/")[0];
+                if (url.startsWith("deltagames://settings/")) {
+                    const section = url.replace("deltagames://settings/", "").split("/")[0];
                     return !VALID_SETTINGS_SECTIONS.has(section);
                 }
                 return true;
@@ -12953,7 +12991,7 @@ window._libcurlReady = true;
 
             function isFindAvailable() {
                 if (!pageUrl || pageUrl === HOME_INTERNAL || isSettingsPage(pageUrl) || isErrorPage) return false;
-                if (pageUrl.startsWith('gust://')) return false;
+                if (pageUrl.startsWith('deltagames://')) return false;
                 // The frame's document is opaque-origin (unreachable), so availability
                 // is "a real page is loaded" — find itself runs inside the frame.
                 return !!(frame && frame.contentWindow);
@@ -13247,7 +13285,7 @@ window._libcurlReady = true;
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Error - Gust Browser</title>
+    <title>Error - Delta Games Browser</title>
     ${getProxiedFaStyleTag()}
     ${getProxiedFontsStyleTag()}
     <style>
@@ -13260,7 +13298,7 @@ window._libcurlReady = true;
         
         body {
             font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
-            background: #181c21;
+            background: #09090f;
             color: #f0f4f8;
             min-height: 100vh;
             padding: 0;
@@ -13271,7 +13309,7 @@ window._libcurlReady = true;
         }
         
         .error-content {
-            background: #1c2026;
+            background: #0d0d15;
             padding: 48px;
             width: 100%;
             height: 100vh;
@@ -13295,13 +13333,13 @@ window._libcurlReady = true;
         
         .error-brand i {
             font-size: 24px;
-            color: #9de5ff;
+            color: #00ffff;
         }
         
         .error-brand span {
             font-size: 20px;
             font-weight: 700;
-            color: #9de5ff;
+            color: #00ffff;
             letter-spacing: 0.02em;
         }
         
@@ -13392,7 +13430,7 @@ window._libcurlReady = true;
         .error-suggestions h3 {
             font-size: 14px;
             font-weight: 600;
-            color: #9de5ff;
+            color: #00ffff;
             margin-bottom: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -13414,7 +13452,7 @@ window._libcurlReady = true;
             content: '•';
             position: absolute;
             left: 0;
-            color: #70d4ff;
+            color: #ff00ff;
         }
         
         .error-actions {
@@ -13440,19 +13478,19 @@ window._libcurlReady = true;
         }
         
         .error-btn-primary {
-            background: #9de5ff;
-            color: #0d0f12;
+            background: #00ffff;
+            color: #030306;
         }
         
         .error-btn-primary:hover {
-            background: #70d4ff;
+            background: #ff00ff;
             transform: translateY(-2px);
         }
         
         .error-btn-secondary {
             background: transparent;
             color: #b8c4d0;
-            border: 1px solid #4f5963;
+            border: 1px solid #2c2c4a;
         }
         
         .error-btn-secondary:hover {
@@ -13497,9 +13535,9 @@ window._libcurlReady = true;
 </head>
 <body>
     <div class="error-content">
-        <div class="error-brand" onclick="window.parent.postMessage({t:'n', u:'gust://newtab'}, '*')">
-            <i class="fas fa-wind"></i>
-            <span>GUST</span>
+        <div class="error-brand" onclick="window.parent.postMessage({t:'n', u:'deltagames://newtab'}, '*')">
+            <i class="fas fa-gamepad"></i>
+            <span>Delta Games</span>
         </div>
         
         <div class="error-header">
@@ -13593,6 +13631,7 @@ window._libcurlReady = true;
                         const data = JSON.parse(saved);
                         if (data.tabs && data.tabs.length > 0) {
                             tabs = data.tabs;
+                            try { const _mig = u => (typeof u === 'string' ? u.replace(/^gust:\/\//i, 'deltagames://') : u); tabs.forEach(t => { t.url = _mig(t.url); t.cachedUrl = _mig(t.cachedUrl); if (Array.isArray(t.history)) t.history = t.history.map(h => typeof h === 'string' ? _mig(h) : (h && typeof h === 'object' && 'url' in h ? Object.assign(h, { url: _mig(h.url) }) : h)); }); } catch (_) {}
                             activeTabId = data.activeTabId || tabs[0].id;
                             nextTabId = data.nextTabId || (Math.max(...tabs.map(t => t.id)) + 1);
                             return true;
@@ -14011,11 +14050,11 @@ window._libcurlReady = true;
                     showNewTab(false, true);
                 } else if (isSettingsPage(tab.url) && !tab.hasError) {
                     activateTabFrame(tabId, false);
-                    const section = tab.url.replace("gust://settings/", "") || "skins";
-                    showSettingsPage(false, section === "gust://settings" ? "skins" : section);
-                } else if ((tab.url === EXTSTORE_INTERNAL || tab.url.startsWith("gust://extensions/")) && !tab.hasError) {
+                    const section = tab.url.replace("deltagames://settings/", "") || "skins";
+                    showSettingsPage(false, section === "deltagames://settings" ? "skins" : section);
+                } else if ((tab.url === EXTSTORE_INTERNAL || tab.url.startsWith("deltagames://extensions/")) && !tab.hasError) {
                     activateTabFrame(tabId, false);
-                    const sm = tab.url.match(/^gust:\/\/extensions\/search\/(.+)$/);
+                    const sm = tab.url.match(/^deltagames:\/\/extensions\/search\/(.+)$/);
                     showExtensionsStore(false, sm ? decodeURIComponent(sm[1]) : '');
                 } else if (SKIN_PAGES[tab.url] && !tab.hasError) {
                     activateTabFrame(tabId, false);
@@ -14421,7 +14460,7 @@ window._libcurlReady = true;
 
                 const baseUrl = getActiveTab()?.url || pageUrl;
                 for (const candidate of candidates) {
-                    if (/^(?:gust:\/\/discord|about:discord)\/?$/i.test(candidate)) return DISCORD_INTERNAL;
+                    if (/^(?:deltagames:\/\/discord|about:discord)\/?$/i.test(candidate)) return DISCORD_INTERNAL;
                     try {
                         const url = new URL(candidate, baseUrl);
                         if (url.protocol === 'http:' || url.protocol === 'https:') return normUrl(url.href);
@@ -15562,7 +15601,7 @@ window._libcurlReady = true;
                     return;
                 }
 
-                if (!url || url === HOME_INTERNAL || isSettingsPage(url) || url.startsWith("gust://")) {
+                if (!url || url === HOME_INTERNAL || isSettingsPage(url) || url.startsWith("deltagames://")) {
                     securityChip.classList.add("secure");
                     if (securityIcon) securityIcon.className = "fas fa-lock";
                     securityText.textContent = "";
@@ -15888,7 +15927,7 @@ window._libcurlReady = true;
                 renderTabs();
             }
 
-            // gust:// pages registered by the active skin (e.g. Opera GX Corner/Control)
+            // deltagames:// pages registered by the active skin (e.g. Opera GX Corner/Control)
             const SKIN_PAGES = {};
             function closeSkinPages() { Object.values(SKIN_PAGES).forEach(p => { try { p.close(); } catch (e) {} }); }
             function showSkinPage(url, push = true) {
@@ -16152,7 +16191,7 @@ window._libcurlReady = true;
                 const _ov = $('elemHighlightOverlay'); if (_ov) _ov.style.display = 'none';
 
                 if (pageUrl === HOME_INTERNAL || isSettingsPage(pageUrl)) {
-                    elementsTree.innerHTML = '<li style="color: var(--tx3); padding: 8px;">Cannot inspect internal Gust pages</li>';
+                    elementsTree.innerHTML = '<li style="color: var(--tx3); padding: 8px;">Cannot inspect internal Delta Games pages</li>';
                     return;
                 }
 
@@ -16780,7 +16819,7 @@ window._libcurlReady = true;
                                             <div style="display:flex;justify-content:space-between;align-items:flex-start;">
                                                 <span style="color:rgba(134,239,172,.8);padding:0 3px">${pl}px</span>
                                                 <!-- Content box -->
-                                                <div style="flex:1;background:rgba(157,229,255,.1);border:1px solid rgba(157,229,255,.25);border-radius:3px;padding:6px 4px;text-align:center;">
+                                                <div style="flex:1;background:rgba(0,255,255,.1);border:1px solid rgba(0,255,255,.25);border-radius:3px;padding:6px 4px;text-align:center;">
                                                     <div style="color:var(--ac);font-size:11px;font-weight:600">${w} × ${h}</div>
                                                     <div style="color:var(--tx3);font-size:9px;margin-top:1px">content</div>
                                                 </div>
@@ -17388,16 +17427,17 @@ window._libcurlReady = true;
             function normUrl(u) {
                 u = (u || "").trim();
                 if (!u) return "";
-                if (/^gust:\/\/settings(\/.*)?$/i.test(u)) return u.toLowerCase().startsWith("gust://settings/") ? u : SETTINGS_INTERNAL;
-                if (/^gust:\/\/newtab$/i.test(u) || /^about:newtab$/i.test(u)) return HOME_INTERNAL;
-                if (/^gust:\/\/discord$/i.test(u) || /^about:discord$/i.test(u)) return DISCORD_INTERNAL;
+                u = u.replace(/^gust:\/\//i, 'deltagames://');
+                if (/^deltagames:\/\/settings(\/.*)?$/i.test(u)) return u.toLowerCase().startsWith("deltagames://settings/") ? u : SETTINGS_INTERNAL;
+                if (/^deltagames:\/\/newtab$/i.test(u) || /^about:newtab$/i.test(u)) return HOME_INTERNAL;
+                if (/^deltagames:\/\/discord$/i.test(u) || /^about:discord$/i.test(u)) return DISCORD_INTERNAL;
                 // The built-in extensions route is the native fallback store; an external
                 // extension store is loaded as a regular proxied page.
                 // loads directly through the proxy (boq works since the dynamic-script
                 // execution-order fix) and is never intercepted.
-                if (/^gust:\/\/extensions(\/.*)?$/i.test(u) || /^about:extensions$/i.test(u)) return u.toLowerCase().startsWith('gust://extensions/') ? u : EXTSTORE_INTERNAL;
-                // Unknown gust:// URLs pass through — go() will show an error page
-                if (u.startsWith("gust://")) return u;
+                if (/^deltagames:\/\/extensions(\/.*)?$/i.test(u) || /^about:extensions$/i.test(u)) return u.toLowerCase().startsWith('deltagames://extensions/') ? u : EXTSTORE_INTERNAL;
+                // Unknown deltagames:// URLs pass through — go() will show an error page
+                if (u.startsWith("deltagames://")) return u;
                 if (discordAnywhereShimEnabled() && /^discord$/i.test(u)) return DISCORD_INTERNAL;
                 try {
                     const _p = canonicalizeHost(new URL(u));
@@ -23979,14 +24019,14 @@ if (fakeLoc.hostname === 'chromewebstore.google.com') {
     document.querySelectorAll('span[jsname="V67aGc"]').forEach(function(sp) {
       const t = sp.textContent.trim();
       if (t === 'Add to Chrome') {
-        sp.textContent = cwsInstalled ? 'Remove from GUST' : 'Add to GUST';
+        sp.textContent = cwsInstalled ? 'Remove from Delta Games' : 'Add to Delta Games';
         const btn = sp.closest('button, [role="button"]');
         if (btn) { btn.removeAttribute('disabled'); btn.removeAttribute('aria-disabled'); }
         if (cwsInstalled === null) { cwsInstalled = false; parent.postMessage({ t: 'extquery', u: fakeLoc.href }, '*'); }
-      } else if (t === 'Add to GUST' && cwsInstalled === true) {
-        sp.textContent = 'Remove from GUST';
-      } else if (t === 'Remove from GUST' && cwsInstalled === false) {
-        sp.textContent = 'Add to GUST';
+      } else if (t === 'Add to Delta Games' && cwsInstalled === true) {
+        sp.textContent = 'Remove from Delta Games';
+      } else if (t === 'Remove from Delta Games' && cwsInstalled === false) {
+        sp.textContent = 'Add to Delta Games';
       }
     });
   }
@@ -24009,7 +24049,7 @@ if (fakeLoc.hostname === 'chromewebstore.google.com') {
     ico.style.cssText = 'display:flex;width:26px;height:26px;';
     ico.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path fill="#4285F4" d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-2 .9-2 2v3.8h1.5c1.49 0 2.7 1.21 2.7 2.7S5 16.2 3.5 16.2H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7s2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></svg>';
     logo.appendChild(ico);
-    logo.appendChild(document.createTextNode('chrome web store (GUST)'));
+    logo.appendChild(document.createTextNode('chrome web store (Delta Games)'));
     bar.appendChild(logo);
     const tabs = document.createElement('div');
     tabs.style.cssText = 'display:flex;gap:8px;';
@@ -24036,14 +24076,14 @@ if (fakeLoc.hostname === 'chromewebstore.google.com') {
     const sp = btn.querySelector('span[jsname="V67aGc"]');
     if (!sp) return;
     const label = sp.textContent.trim();
-    if (label !== 'Add to GUST' && label !== 'Remove from GUST') return;
+    if (label !== 'Add to Delta Games' && label !== 'Remove from Delta Games') return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    if (label === 'Remove from GUST') {
+    if (label === 'Remove from Delta Games') {
       sp.textContent = 'Removing…';
       parent.postMessage({ t: 'extremove', u: fakeLoc.href }, '*');
       return;
     }
-    sp.textContent = 'Adding to GUST…';
+    sp.textContent = 'Adding to Delta Games…';
     // Mini indeterminate progress bar under the button while the CRX installs.
     if (!document.getElementById('gustCwsBarKf')) {
       const st = document.createElement('style');
@@ -24069,12 +24109,12 @@ if (fakeLoc.hostname === 'chromewebstore.google.com') {
       if (bar) bar.remove();
       if (d.ok) cwsInstalled = true;
       document.querySelectorAll('span[jsname="V67aGc"]').forEach(function(sp) {
-        if (sp.textContent.trim() !== 'Adding to GUST…') return;
-        sp.textContent = d.ok ? 'Added to GUST' : 'Add to GUST';
+        if (sp.textContent.trim() !== 'Adding to Delta Games…') return;
+        sp.textContent = d.ok ? 'Added to Delta Games' : 'Add to Delta Games';
       });
       if (d.ok) setTimeout(function() {
         document.querySelectorAll('span[jsname="V67aGc"]').forEach(function(sp) {
-          if (sp.textContent.trim() === 'Added to GUST') sp.textContent = 'Remove from GUST';
+          if (sp.textContent.trim() === 'Added to Delta Games') sp.textContent = 'Remove from Delta Games';
         });
       }, 1600);
       return;
@@ -24083,7 +24123,7 @@ if (fakeLoc.hostname === 'chromewebstore.google.com') {
       if (d.ok) cwsInstalled = false;
       document.querySelectorAll('span[jsname="V67aGc"]').forEach(function(sp) {
         if (sp.textContent.trim() !== 'Removing…') return;
-        sp.textContent = d.ok ? 'Add to GUST' : 'Remove from GUST';
+        sp.textContent = d.ok ? 'Add to Delta Games' : 'Remove from Delta Games';
       });
       return;
     }
@@ -24096,7 +24136,7 @@ if (fakeLoc.hostname === 'chromewebstore.google.com') {
     const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
     let n;
     while ((n = w.nextNode())) {
-      if (n.nodeValue.trim().toLowerCase() === 'chrome web store') { n.nodeValue = n.nodeValue.replace(/chrome web store/i, '$& (GUST)'); return; }
+      if (n.nodeValue.trim().toLowerCase() === 'chrome web store') { n.nodeValue = n.nodeValue.replace(/chrome web store/i, '$& (Delta Games)'); return; }
     }
   }
   let cwsQueued = false;
@@ -26386,7 +26426,7 @@ parent.postMessage({ t: 'ready' }, '*');
                         if (typeof GustExt !== 'undefined') {
                             const sid = GustExt.storeId(d.u || pageUrl || '');
                             const meta = sid ? (GustExt.list().find(x => x.storeId === sid) || GustExt.themeList().find(x => x.storeId === sid)) : null;
-                            if (meta && confirm('Remove "' + meta.name + '" from GUST?')) {
+                            if (meta && confirm('Remove "' + meta.name + '" from Delta Games?')) {
                                 await GustExt.uninstall(meta.id);
                                 log('<i class="fas fa-puzzle-piece" style="color:#a78bfa"></i> Removed ' + meta.name, 'ok');
                                 removed = true;
@@ -26430,7 +26470,7 @@ parent.postMessage({ t: 'ready' }, '*');
                         } catch {}
                     }
                     let navTarget = d.u;
-                    if (navTarget && !/^gust:\/\//i.test(navTarget)) {
+                    if (navTarget && !/^deltagames:\/\//i.test(navTarget)) {
                         try {
                             const resolved = new URL(navTarget, fromURL || undefined);
                             if (!/^https?:$/i.test(resolved.protocol)) return;
@@ -26478,7 +26518,7 @@ parent.postMessage({ t: 'ready' }, '*');
                             }
                         } catch {}
                         const cleaned = normUrl(navTarget);
-                        if (cleaned && !cleaned.startsWith('gust://')) {
+                        if (cleaned && !cleaned.startsWith('deltagames://')) {
                             if (navTab) navTab.url = cleaned;
                             if (navTabId === activeTabId) {
                                 urlInput.value = cleaned;
@@ -26729,19 +26769,19 @@ parent.postMessage({ t: 'ready' }, '*');
 getProxiedFaStyleTag() +
 '<style>' +
 _VIEWER_BASE_CSS +
-'#viewerWrap{flex:1;overflow-y:auto;overflow-x:auto;background:#252b33;display:flex;flex-direction:column;align-items:center;padding:16px;gap:10px}' +
+'#viewerWrap{flex:1;overflow-y:auto;overflow-x:auto;background:#15151f;display:flex;flex-direction:column;align-items:center;padding:16px;gap:10px}' +
 '.pdf-page-wrap{position:relative;box-shadow:0 4px 20px rgba(0,0,0,.6);line-height:0}' +
 '.pdf-page-lbl{font-size:10px;color:#7d8a98;padding:3px 0 2px;text-align:center;width:100%}' +
 'canvas{display:block;background:#fff}' +
-'#loading{position:fixed;inset:0;background:rgba(13,15,18,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:999;font-size:14px;color:#9de5ff}' +
-'.spinner{width:36px;height:36px;border:3px solid #252b33;border-top-color:#9de5ff;border-radius:50%;animation:spin .7s linear infinite}' +
+'#loading{position:fixed;inset:0;background:rgba(13,15,18,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:999;font-size:14px;color:#00ffff}' +
+'.spinner{width:36px;height:36px;border:3px solid #15151f;border-top-color:#00ffff;border-radius:50%;animation:spin .7s linear infinite}' +
 '@keyframes spin{to{transform:rotate(360deg)}}' +
-'#err{display:none;position:fixed;inset:0;background:#0d0f12;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#ff9595;font-size:14px;z-index:1000}' +
+'#err{display:none;position:fixed;inset:0;background:#030306;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#ff9595;font-size:14px;z-index:1000}' +
 '</style></head><body>' +
 '<div id="loading"><div class="spinner"></div><span id="loadMsg">Loading PDF\u2026</span></div>' +
 '<div id="err"><i class="fas fa-triangle-exclamation" style="font-size:32px"></i><span id="errMsg">Failed to load PDF</span></div>' +
 '<div id="toolbar">' +
-'  <h1><i class="fas fa-file-pdf" style="color:#9de5ff"></i>' + filename.replace(/</g,'&lt;') + '</h1>' +
+'  <h1><i class="fas fa-file-pdf" style="color:#00ffff"></i>' + filename.replace(/</g,'&lt;') + '</h1>' +
 '  <button class="tb-btn" id="btnFirst" onclick="goFirst()" title="First page"><i class="fas fa-backward-step"></i></button>' +
 '  <button class="tb-btn" id="btnPrev"  onclick="goPrev()"  title="Previous page"><i class="fas fa-chevron-left"></i></button>' +
 '  <span id="pageInfo">\u2014 / \u2014</span>' +
@@ -26861,16 +26901,16 @@ _VIEWER_BASE_CSS +
             // ── Shared toolbar CSS used by all viewers ─────────────────────
             const _VIEWER_BASE_CSS =
 '*{margin:0;padding:0;box-sizing:border-box}' +
-'html,body{height:100%;background:#0d0f12;font-family:\'Space Grotesk\',\'Segoe UI\',sans-serif;color:#f0f4f8;display:flex;flex-direction:column;overflow:hidden}' +
-'#toolbar{display:flex;align-items:center;gap:6px;padding:0 12px;background:#181c21;border-bottom:1px solid #2e3540;flex-shrink:0;height:46px;flex-wrap:nowrap}' +
-'#toolbar h1{font-size:13px;font-weight:600;color:#9de5ff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}' +
-'.tb-btn{background:#1c2026;border:1px solid #2e3540;color:#b8c4d0;border-radius:6px;height:32px;padding:0 11px;font-size:12px;cursor:pointer;white-space:nowrap;transition:background .12s,color .12s,border-color .12s;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}' +
-'.tb-btn:hover{background:#252b33;color:#f0f4f8;border-color:#3a4250}' +
+'html,body{height:100%;background:#030306;font-family:\'Space Grotesk\',\'Segoe UI\',sans-serif;color:#f0f4f8;display:flex;flex-direction:column;overflow:hidden}' +
+'#toolbar{display:flex;align-items:center;gap:6px;padding:0 12px;background:#09090f;border-bottom:1px solid #2e3540;flex-shrink:0;height:46px;flex-wrap:nowrap}' +
+'#toolbar h1{font-size:13px;font-weight:600;color:#00ffff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}' +
+'.tb-btn{background:#0d0d15;border:1px solid #2e3540;color:#b8c4d0;border-radius:6px;height:32px;padding:0 11px;font-size:12px;cursor:pointer;white-space:nowrap;transition:background .12s,color .12s,border-color .12s;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}' +
+'.tb-btn:hover{background:#15151f;color:#f0f4f8;border-color:#3a4250}' +
 '.tb-btn:disabled{opacity:.3;pointer-events:none}' +
-'.tb-btn.active{background:rgba(157,229,255,.12);border-color:rgba(157,229,255,.4);color:#9de5ff}' +
+'.tb-btn.active{background:rgba(0,255,255,.12);border-color:rgba(0,255,255,.4);color:#00ffff}' +
 '.tb-sep{width:1px;height:20px;background:#2e3540;flex-shrink:0;margin:0 2px}' +
 '#zoomInfo{font-size:12px;color:#7d8a98;white-space:nowrap;min-width:38px;text-align:center;cursor:pointer;padding:0 4px}' +
-'#zoomInfo:hover{color:#9de5ff}' +
+'#zoomInfo:hover{color:#00ffff}' +
 '#pageInfo{font-size:12px;color:#7d8a98;white-space:nowrap;min-width:72px;text-align:center}';
 
             // Download via parent shell so it reaches the real browser
@@ -26888,13 +26928,13 @@ _VIEWER_BASE_CSS +
 '<title>' + filename.replace(/</g,'&lt;') + '</title>' +
 getProxiedFaStyleTag() +
 '<style>' + _VIEWER_BASE_CSS +
-'#wrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab;position:relative;user-select:none;background:#0d0f12}' +
+'#wrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab;position:relative;user-select:none;background:#030306}' +
 '#wrap.grabbing{cursor:grabbing}' +
 '#img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;will-change:transform;display:block}' +
-'#info{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(13,15,18,.85);border:1px solid #252b33;border-radius:6px;padding:3px 12px;font-size:11px;color:#7d8a98;pointer-events:none;white-space:nowrap}' +
+'#info{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(13,15,18,.85);border:1px solid #15151f;border-radius:6px;padding:3px 12px;font-size:11px;color:#7d8a98;pointer-events:none;white-space:nowrap}' +
 '</style></head><body>' +
 '<div id="toolbar">' +
-'  <h1><i class="fas fa-image" style="color:#9de5ff"></i><span>' + filename.replace(/</g,'&lt;') + '</span></h1>' +
+'  <h1><i class="fas fa-image" style="color:#00ffff"></i><span>' + filename.replace(/</g,'&lt;') + '</span></h1>' +
 '  <button class="tb-btn" onclick="zoomOut()" title="Zoom out"><i class="fas fa-magnifying-glass-minus"></i></button>' +
 '  <span id="zoomInfo" onclick="resetZoom()" title="Reset zoom (click)">100%</span>' +
 '  <button class="tb-btn" onclick="zoomIn()" title="Zoom in"><i class="fas fa-magnifying-glass-plus"></i></button>' +
@@ -26969,7 +27009,7 @@ getProxiedFaStyleTag() +
 'video{max-width:100%;max-height:100%;outline:none}' +
 '</style></head><body>' +
 '<div id="toolbar">' +
-'  <h1><i class="fas fa-film" style="color:#9de5ff"></i>' + filename.replace(/</g,'&lt;') + '</h1>' +
+'  <h1><i class="fas fa-film" style="color:#00ffff"></i>' + filename.replace(/</g,'&lt;') + '</h1>' +
 '  <button class="tb-btn" id="dlBtn"><i class="fas fa-download"></i> Download</button>' +
 '</div>' +
 '<div id="vwrap"><video id="vid" controls autoplay></video></div>' +
@@ -26993,14 +27033,14 @@ getProxiedFaStyleTag() +
 getProxiedFaStyleTag() +
 '<style>' + _VIEWER_BASE_CSS +
 '#content{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 16px}' +
-'.player{background:#181c21;border:1px solid #2e3540;border-radius:12px;padding:24px 28px;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:420px;width:100%}' +
-'.aud-icon{width:52px;height:52px;border-radius:10px;background:rgba(157,229,255,.08);border:1px solid rgba(157,229,255,.15);display:flex;align-items:center;justify-content:center;font-size:20px;color:#9de5ff;flex-shrink:0}' +
+'.player{background:#09090f;border:1px solid #2e3540;border-radius:12px;padding:24px 28px;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:420px;width:100%}' +
+'.aud-icon{width:52px;height:52px;border-radius:10px;background:rgba(0,255,255,.08);border:1px solid rgba(0,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:20px;color:#00ffff;flex-shrink:0}' +
 '.aud-name{font-size:13px;font-weight:600;color:#f0f4f8;text-align:center;word-break:break-all;line-height:1.4;max-width:100%}' +
 '.aud-mime{font-size:11px;color:#3a4250;font-family:monospace}' +
-'audio{width:100%;accent-color:#9de5ff}' +
+'audio{width:100%;accent-color:#00ffff}' +
 '</style></head><body>' +
 '<div id="toolbar">' +
-'  <h1><i class="fas fa-music" style="color:#9de5ff"></i><span>' + filename.replace(/</g,'&lt;') + '</span></h1>' +
+'  <h1><i class="fas fa-music" style="color:#00ffff"></i><span>' + filename.replace(/</g,'&lt;') + '</span></h1>' +
 '  <button class="tb-btn" id="dlBtn"><i class="fas fa-download"></i> Download</button>' +
 '</div>' +
 '<div id="content">' +
@@ -27070,11 +27110,11 @@ getProxiedFaStyleTag() +
                     _VIEWER_BASE_CSS,
                     '#codewrap{flex:1;overflow:auto}',
                     'pre{padding:20px 24px;font-family:"JetBrains Mono","SF Mono",ui-monospace,monospace;font-size:13px;line-height:1.7;color:#b8c4d0;min-height:100%;tab-size:2;white-space:pre}',
-                    '.kw{color:#9de5ff}.str{color:#8aefb0}.num{color:#f8dc75}.lit{color:#ff9595}.cmt{color:#3a4250;font-style:italic}',
-                    '#wordwrapBtn.active{background:rgba(157,229,255,.12);border-color:rgba(157,229,255,.4);color:#9de5ff}',
+                    '.kw{color:#00ffff}.str{color:#8aefb0}.num{color:#f8dc75}.lit{color:#ff9595}.cmt{color:#3a4250;font-style:italic}',
+                    '#wordwrapBtn.active{background:rgba(0,255,255,.12);border-color:rgba(0,255,255,.4);color:#00ffff}',
                     '</style></head><body>',
                     '<div id="toolbar">',
-                    '  <h1><i class="fas fa-file-code" style="color:#9de5ff"></i><span>' + esc_fn + '</span></h1>',
+                    '  <h1><i class="fas fa-file-code" style="color:#00ffff"></i><span>' + esc_fn + '</span></h1>',
                     '  <span style="font-size:11px;color:#3a4250;font-family:monospace;margin-right:4px" id="mimeEl"></span>',
                     '  <button class="tb-btn" id="wordwrapBtn" onclick="toggleWrap()"><i class="fas fa-align-left"></i> Wrap</button>',
                     '  <button class="tb-btn" onclick="copyAll()"><i class="fas fa-copy"></i> Copy</button>',
@@ -27100,24 +27140,24 @@ getProxiedFaStyleTag() +
 getProxiedFaStyleTag() +
 '<style>' +
 '*{margin:0;padding:0;box-sizing:border-box}' +
-'html,body{height:100%;background:#0d0f12;font-family:\'Space Grotesk\',\'Segoe UI\',sans-serif;color:#f0f4f8;display:flex;align-items:center;justify-content:center}' +
-'.card{background:#181c21;border:1px solid #252b33;border-radius:14px;padding:32px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:480px;width:92%;box-shadow:0 4px 24px rgba(0,0,0,.5);text-align:center}' +
+'html,body{height:100%;background:#030306;font-family:\'Space Grotesk\',\'Segoe UI\',sans-serif;color:#f0f4f8;display:flex;align-items:center;justify-content:center}' +
+'.card{background:#09090f;border:1px solid #15151f;border-radius:14px;padding:32px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:480px;width:92%;box-shadow:0 4px 24px rgba(0,0,0,.5);text-align:center}' +
 '.icon{width:64px;height:64px;border-radius:14px;background:rgba(255,149,149,.07);border:1px solid rgba(255,149,149,.2);display:flex;align-items:center;justify-content:center;font-size:26px;color:#ff9595}' +
 'h1{font-size:16px;font-weight:700;color:#f0f4f8}' +
 '.fname{font-size:13px;color:#7d8a98;word-break:break-all;max-width:100%}' +
-'.meta{font-size:11px;color:#3a4250;font-family:monospace;background:#0d0f12;border:1px solid #252b33;border-radius:6px;padding:6px 12px;width:100%}' +
+'.meta{font-size:11px;color:#3a4250;font-family:monospace;background:#030306;border:1px solid #15151f;border-radius:6px;padding:6px 12px;width:100%}' +
 '.hint{font-size:12px;color:#5a6370;line-height:1.6}' +
 '.btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}' +
 '.btn{border-radius:8px;height:32px;padding:0 16px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .12s,color .12s;border:1px solid transparent;font-family:inherit}' +
-'.btn-primary{background:#9de5ff;color:#0b1015;border-color:#9de5ff}.btn-primary:hover{background:#70d4ff}' +
-'.btn-sec{background:#1c2026;color:#b8c4d0;border-color:#2e3540}.btn-sec:hover{background:#252b33;color:#f0f4f8}' +
+'.btn-primary{background:#00ffff;color:#0b1015;border-color:#00ffff}.btn-primary:hover{background:#ff00ff}' +
+'.btn-sec{background:#0d0d15;color:#b8c4d0;border-color:#2e3540}.btn-sec:hover{background:#15151f;color:#f0f4f8}' +
 '</style></head><body>' +
 '<div class="card">' +
 '  <div class="icon"><i class="fas fa-file-circle-exclamation"></i></div>' +
 '  <h1>Cannot Open File</h1>' +
 '  <div class="fname">' + esc_fn + '</div>' +
 '  <div class="meta">' + esc_mime + ' &nbsp;&middot;&nbsp; ' + size + '</div>' +
-'  <p class="hint">Gust can\'t display this file type. Download it now, or enable <strong style="color:#b8c4d0">Auto-download</strong> in Files &amp; Media for future files.</p>' +
+'  <p class="hint">Delta Games can\'t display this file type. Download it now, or enable <strong style="color:#b8c4d0">Auto-download</strong> in Files &amp; Media for future files.</p>' +
 '  <div class="btn-row">' +
 '    <button class="btn btn-primary" onclick="downloadFile()"><i class="fas fa-download"></i> Download File</button>' +
 '    <button class="btn btn-sec" onclick="go()"><i class="fas fa-arrow-left"></i> Go Back</button>' +
@@ -27129,7 +27169,7 @@ getProxiedFaStyleTag() +
 'var ORIG=' + jUrl + ',FILENAME=' + jFilename + ';' +
 'function go(){parent.postMessage({type:"goBack"},"*");}' +
 'function downloadFile(){parent.postMessage({t:"gust:download-url",url:ORIG,name:FILENAME},"*");}' +
-'function openSettings(){parent.postMessage({t:"n",u:"gust://settings/filesandmedia"},"*");}' +
+'function openSettings(){parent.postMessage({t:"n",u:"deltagames://settings/filesandmedia"},"*");}' +
 'function copyUrl(){' +
 '  if(navigator.clipboard){navigator.clipboard.writeText(ORIG);}' +
 '  else{var ta=document.createElement("textarea");ta.value=ORIG;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);}' +
@@ -27153,16 +27193,16 @@ getProxiedFaStyleTag() +
 getProxiedFaStyleTag() +
 '<style>' +
 '*{margin:0;padding:0;box-sizing:border-box}' +
-'html,body{height:100%;background:#0d0f12;font-family:\'Space Grotesk\',\'Segoe UI\',sans-serif;color:#f0f4f8;display:flex;align-items:center;justify-content:center}' +
-'.card{background:#181c21;border:1px solid #252b33;border-radius:14px;padding:32px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:440px;width:90%;box-shadow:0 4px 24px rgba(0,0,0,.4);text-align:center}' +
-'.icon{width:64px;height:64px;border-radius:14px;background:rgba(157,229,255,.07);border:1px solid rgba(157,229,255,.12);display:flex;align-items:center;justify-content:center;font-size:26px;color:#9de5ff}' +
+'html,body{height:100%;background:#030306;font-family:\'Space Grotesk\',\'Segoe UI\',sans-serif;color:#f0f4f8;display:flex;align-items:center;justify-content:center}' +
+'.card{background:#09090f;border:1px solid #15151f;border-radius:14px;padding:32px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:440px;width:90%;box-shadow:0 4px 24px rgba(0,0,0,.4);text-align:center}' +
+'.icon{width:64px;height:64px;border-radius:14px;background:rgba(0,255,255,.07);border:1px solid rgba(0,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:26px;color:#00ffff}' +
 'h1{font-size:14px;font-weight:600;color:#f0f4f8;word-break:break-all;line-height:1.5}' +
 '.meta{font-size:11px;color:#3a4250;font-family:monospace}' +
 '.btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}' +
-'.dl-btn{background:#9de5ff;color:#0b1015;border:none;border-radius:8px;height:32px;padding:0 20px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .12s}' +
-'.dl-btn:hover{background:#70d4ff}' +
-'.sec-btn{background:#1c2026;border:1px solid #2e3540;color:#b8c4d0;border-radius:8px;height:32px;padding:0 14px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .12s,color .12s}' +
-'.sec-btn:hover{background:#252b33;color:#f0f4f8}' +
+'.dl-btn{background:#00ffff;color:#0b1015;border:none;border-radius:8px;height:32px;padding:0 20px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .12s}' +
+'.dl-btn:hover{background:#ff00ff}' +
+'.sec-btn{background:#0d0d15;border:1px solid #2e3540;color:#b8c4d0;border-radius:8px;height:32px;padding:0 14px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .12s,color .12s}' +
+'.sec-btn:hover{background:#15151f;color:#f0f4f8}' +
 '</style></head><body>' +
 '<div class="card">' +
 '  <div class="icon"><i class="fas fa-file-arrow-down"></i></div>' +
@@ -27170,7 +27210,7 @@ getProxiedFaStyleTag() +
 '  <div class="meta">' + esc_mime + ' &nbsp;&middot;&nbsp; ' + esc_size + '</div>' +
 '  <div class="btn-row">' +
 '    <button class="dl-btn" onclick="dl(DATA,FILENAME)"><i class="fas fa-download"></i> Download File</button>' +
-'    <button class="sec-btn" onclick="parent.postMessage({t:\'n\',u:\'gust://settings/filesandmedia\'},\'*\')"><i class="fas fa-gear"></i> File Settings</button>' +
+'    <button class="sec-btn" onclick="parent.postMessage({t:\'n\',u:\'deltagames://settings/filesandmedia\'},\'*\')"><i class="fas fa-gear"></i> File Settings</button>' +
 '  </div>' +
 '</div>' +
 '<script>' +
@@ -27277,7 +27317,7 @@ _VIEWER_DL_JS +
                 }
                 // Every internal destination is a page switch: stop the current
                 // navigation and frame activity before any internal-route early return.
-                if ((url.startsWith("gust://") || url.startsWith("chrome-extension://") || SKIN_PAGES[url]) && activeTabId === initiatorTabId) {
+                if ((url.startsWith("deltagames://") || url.startsWith("chrome-extension://") || SKIN_PAGES[url]) && activeTabId === initiatorTabId) {
                     const prevCtrl = tabAbortControllers.get(initiatorTabId);
                     if (prevCtrl) prevCtrl.abort();
                     tabAbortControllers.delete(initiatorTabId);
@@ -27292,7 +27332,7 @@ _VIEWER_DL_JS +
                 if (url.startsWith('chrome-extension://')) {
                     const extM = /^chrome-extension:\/\/([^/]+)\/?(.*)/.exec(url);
                     try { if (extM && typeof GustExt !== 'undefined') { GustExt.openPage(extM[1], extM[2] || ''); return; } } catch (e) {}
-                    log('chrome-extension:// pages are internal to GUST', 'err');
+                    log('chrome-extension:// pages are internal to Delta Games', 'err');
                     return;
                 }
                 // Skin overlay pages (GX Corner etc.) are tab-scoped — any navigation dismisses them
@@ -27306,9 +27346,9 @@ _VIEWER_DL_JS +
                     if (activeTabId === initiatorTabId) renderDiscordPage(push);
                     return;
                 }
-                if (url === SETTINGS_INTERNAL || url.startsWith("gust://settings/")) {
-                    const section = url.replace("gust://settings/", "") || "skins";
-                    const cleanSection = section === "gust://settings" ? "skins" : section.split("/")[0];
+                if (url === SETTINGS_INTERNAL || url.startsWith("deltagames://settings/")) {
+                    const section = url.replace("deltagames://settings/", "") || "skins";
+                    const cleanSection = section === "deltagames://settings" ? "skins" : section.split("/")[0];
                     if (url !== SETTINGS_INTERNAL && !VALID_SETTINGS_SECTIONS.has(cleanSection)) {
                         // Unknown settings section — show error page
                         if (activeTabId === initiatorTabId) {
@@ -27345,9 +27385,9 @@ _VIEWER_DL_JS +
                     return;
                 }
 
-                if (url === EXTSTORE_INTERNAL || url.startsWith("gust://extensions/")) {
+                if (url === EXTSTORE_INTERNAL || url.startsWith("deltagames://extensions/")) {
                     if (activeTabId === initiatorTabId) {
-                        const sm = url.match(/^gust:\/\/extensions\/search\/(.+)$/);
+                        const sm = url.match(/^deltagames:\/\/extensions\/search\/(.+)$/);
                         showExtensionsStore(push, sm ? decodeURIComponent(sm[1]) : '');
                     }
                     return;
@@ -27358,17 +27398,17 @@ _VIEWER_DL_JS +
                     return;
                 }
 
-                // Unknown gust:// URL — show error page (don't proxy it)
-                if (url.startsWith("gust://")) {
+                // Unknown deltagames:// URL — show error page (don't proxy it)
+                if (url.startsWith("deltagames://")) {
                     if (activeTabId === initiatorTabId) {
                         hideNewTab();
                         hideSettingsPage();
                         renderErrorPage(
                             url,
-                            "Unknown Gust Page",
+                            "Unknown Delta Games Page",
                             "ERR_INVALID_GUST_URL",
-                            `<code>${url}</code> is not a valid Gust internal page.`,
-                            ["Check for typos in the address", "Valid pages: gust://newtab, gust://settings"]
+                            `<code>${url}</code> is not a valid Delta Games internal page.`,
+                            ["Check for typos in the address", "Valid pages: deltagames://newtab, deltagames://settings"]
                         );
                         setTabTitle("Not Found");
                         isErrorPage = true;
@@ -27421,8 +27461,8 @@ _VIEWER_DL_JS +
                             url,
                             "Invalid Internal URL",
                             "ERR_INVALID_GUST_URL",
-                            `The internal address <code>${url}</code> is not a valid Gust page.`,
-                            ["Check for typos in the address", "Use the Home button to return to the search page", "Common pages: gust://newtab, gust://settings"]
+                            `The internal address <code>${url}</code> is not a valid Delta Games page.`,
+                            ["Check for typos in the address", "Use the Home button to return to the search page", "Common pages: deltagames://newtab, deltagames://settings"]
                         );
 
                         setTabTitle("Invalid URL");
@@ -28729,9 +28769,9 @@ _VIEWER_DL_JS +
                     const highlightStyle = doc.createElement('style');
                     highlightStyle.textContent = `
                         .gust-highlight {
-                            outline: 2px solid rgba(100, 210, 255, 0.9) !important;
+                            outline: 2px solid rgba(0,255,255, 0.9) !important;
                             outline-offset: 0px !important;
-                            box-shadow: inset 0 0 0 9999px rgba(100, 210, 255, 0.12) !important;
+                            box-shadow: inset 0 0 0 9999px rgba(0,255,255, 0.12) !important;
                         }
                     `;
                     doc.head.appendChild(highlightStyle);
@@ -29062,7 +29102,7 @@ _VIEWER_DL_JS +
                     } else if (errorMsg.includes("aborted") || errorMsg.includes("operation")) {
                         errorType = "Connection Interrupted";
                         errorCode = "ERR_CONNECTION_ABORTED";
-                        errorDescription = "The connection to the proxy server was interrupted. GUST will attempt to reconnect automatically on the next request.";
+                        errorDescription = "The connection to the proxy server was interrupted. Delta Games will attempt to reconnect automatically on the next request.";
                         errorSuggestions = [
                             "Click the reload button to try again",
                             "The proxy server may have briefly disconnected",
@@ -29123,7 +29163,7 @@ _VIEWER_DL_JS +
             function renderOmniSuggest(query) {
                 if (!omniSuggest) return;
                 const q = String(query || '').trim().toLowerCase();
-                if (!q || q.startsWith('gust://')) { hideOmniSuggest(); return; }
+                if (!q || q.startsWith('deltagames://')) { hideOmniSuggest(); return; }
                 const seen = new Set();
                 const matches = [];
                 const pushItem = (url, title, kind) => {
@@ -29578,12 +29618,12 @@ _VIEWER_DL_JS +
                     } catch { return 0; }
                 }
 
-                if (!url || url === HOME_INTERNAL || isSettingsPage(url) || url.startsWith("gust://")) {
+                if (!url || url === HOME_INTERNAL || isSettingsPage(url) || url.startsWith("deltagames://")) {
                     iconEl.className = "site-info-icon neutral";
-                    iconI.className = "fas fa-wind";
-                    title.textContent = "Gust Browser";
+                    iconI.className = "fas fa-gamepad";
+                    title.textContent = "Delta Games Browser";
                     subtitle.textContent = "Internal page";
-                    hostEl.textContent = "gust://";
+                    hostEl.textContent = "deltagames://";
                     protoEl.innerHTML = `<span class="ok">Internal</span>`;
                     blockEl.innerHTML = `<span style="color:var(--tx3)">N/A</span>`;
                     cookieEl.innerHTML = `<span style="color:var(--tx3)">N/A</span>`;
@@ -29693,7 +29733,7 @@ _VIEWER_DL_JS +
             recentSites = recentSites.map(e => typeof e === 'string' ? { url: e, title: '', time: Date.now() } : { url: e.url || '', title: e.title || '', time: e.time || Date.now() });
 
             function addRecentSite(url, title) {
-                if (!url || url === HOME_INTERNAL || url.startsWith('gust://') || isSettingsPage(url)) return;
+                if (!url || url === HOME_INTERNAL || url.startsWith('deltagames://') || isSettingsPage(url)) return;
                 // Remove existing entry for same URL so it moves to top
                 recentSites = recentSites.filter(e => e.url !== url);
                 recentSites.unshift({ url, title: String(title || '').trim(), time: Date.now() });
@@ -29911,7 +29951,7 @@ _VIEWER_DL_JS +
                 const queued = fetchQueue?.length ?? 0;
 
                 const memBar = memPct != null
-                    ? `<div style="height:3px;background:var(--bd);border-radius:2px;margin-top:6px;overflow:hidden;"><div style="height:100%;width:${memPct}%;background:rgba(100,210,255,0.6);border-radius:2px;transition:width .4s;"></div></div>`
+                    ? `<div style="height:3px;background:var(--bd);border-radius:2px;margin-top:6px;overflow:hidden;"><div style="height:100%;width:${memPct}%;background:rgba(0,255,255,0.6);border-radius:2px;transition:width .4s;"></div></div>`
                     : '';
 
                 metricsBody.innerHTML = `
@@ -30010,7 +30050,7 @@ _VIEWER_DL_JS +
             document.querySelectorAll('.settings-nav-item').forEach(navBtn => {
                 navBtn.addEventListener('click', () => {
                     const section = navBtn.dataset.section;
-                    const settingsUrl = `gust://settings/${section}`;
+                    const settingsUrl = `deltagames://settings/${section}`;
                     urlInput.value = settingsUrl;
                     pageUrl = settingsUrl;
                     setTabTitle(`Settings - ${section.charAt(0).toUpperCase() + section.slice(1)}`);
@@ -30418,8 +30458,8 @@ _VIEWER_DL_JS +
                         } else if (activeTab && activeTab.url === HOME_INTERNAL) {
                             showNewTab(false);
                         } else if (activeTab && isSettingsPage(activeTab.url)) {
-                            const section = activeTab.url.replace("gust://settings/", "") || "skins";
-                            showSettingsPage(false, section === "gust://settings" ? "skins" : section);
+                            const section = activeTab.url.replace("deltagames://settings/", "") || "skins";
+                            showSettingsPage(false, section === "deltagames://settings" ? "skins" : section);
                         }
                     } else {
                         go(urlInput.value);
@@ -30447,8 +30487,8 @@ _VIEWER_DL_JS +
                 const settingsEl = $("settingsPage");
                 if (!settingsEl) return;
 
-                if (!section && pageUrl && pageUrl.startsWith("gust://settings/")) {
-                    section = pageUrl.replace("gust://settings/", "");
+                if (!section && pageUrl && pageUrl.startsWith("deltagames://settings/")) {
+                    section = pageUrl.replace("deltagames://settings/", "");
                 }
                 if (!section) section = "skins";
 
@@ -30459,7 +30499,7 @@ _VIEWER_DL_JS +
                 overlay.classList.add("hidden");
                 if (progressWrap) progressWrap.classList.add("hidden");
 
-                const settingsUrl = `gust://settings/${section}`;
+                const settingsUrl = `deltagames://settings/${section}`;
                 urlInput.value = settingsUrl;
                 pageUrl = settingsUrl;
                 updateSecurityChip(settingsUrl);
@@ -30551,14 +30591,14 @@ _VIEWER_DL_JS +
                 el.innerHTML =
                     '<div class="xs-wrap">' +
                     '<div class="xs-head"><div class="xs-logo"><i class="fas fa-puzzle-piece"></i></div>' +
-                    '<div><div class="xs-title">GUST Extensions<small>Install real Chrome extensions — powered by the Chrome Web Store</small></div></div></div>' +
+                    '<div><div class="xs-title">Delta Games Extensions<small>Install real Chrome extensions — powered by the Chrome Web Store</small></div></div></div>' +
                     '<div class="xs-searchrow">' +
                     '<div class="xs-search"><i class="fas fa-magnifying-glass"></i><input id="xsSearch" placeholder="Search the Chrome Web Store" autocomplete="off" spellcheck="false"></div>' +
                     '<button class="xs-btn primary" id="xsSearchBtn"><i class="fas fa-magnifying-glass"></i> Search</button>' +
                     '<button class="xs-btn" id="xsInstallBtn"><i class="fas fa-link"></i> Install by URL / ID</button>' +
                     '<button class="xs-btn" id="xsFileBtn"><i class="fas fa-folder-open"></i> Load file</button>' +
                     '</div>' +
-                    '<div class="xs-note">Google\'s store app can\'t run through the proxy, so GUST installs the real extension package directly. ' +
+                    '<div class="xs-note">Google\'s store app can\'t run through the proxy, so Delta Games installs the real extension package directly. ' +
                     '<a id="xsRealStore">Open the original store page anyway →</a></div>' +
                     '<div id="xsInstalledSec"></div>' +
                     '<div class="xs-sec" id="xsResultsTitle">Popular extensions</div>' +
@@ -30590,7 +30630,7 @@ _VIEWER_DL_JS +
                     if (btn) { btn.classList.add('installed'); btn.innerHTML = '<i class="fas fa-check"></i> Added'; }
                     log('<i class="fas fa-puzzle-piece" style="color:#a78bfa"></i> Installed extension from Web Store', 'ok');
                 } catch (e) {
-                    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-plus"></i> Add to GUST'; }
+                    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-plus"></i> Add to Delta Games'; }
                     alert('Could not install: ' + (e && e.message || e) + '\n\nThemes/apps aren\'t supported (extensions only). You can also download the .crx and use "Load file".');
                 } finally { _xsInstalling.delete(sid); }
             }
@@ -30602,7 +30642,7 @@ _VIEWER_DL_JS +
                     '<div class="xs-card-top"><div class="xs-ico">' + letter + '</div>' +
                     '<div style="min-width:0"><div class="xs-cname"></div><div class="xs-cmeta"></div></div></div>' +
                     '<div class="xs-cactions">' +
-                    '<button class="xs-add' + (installed ? ' installed' : '') + '"' + (installed ? ' disabled' : '') + '>' + (installed ? '<i class="fas fa-check"></i> Installed' : '<i class="fas fa-plus"></i> Add to GUST') + '</button>' +
+                    '<button class="xs-add' + (installed ? ' installed' : '') + '"' + (installed ? ' disabled' : '') + '>' + (installed ? '<i class="fas fa-check"></i> Installed' : '<i class="fas fa-plus"></i> Add to Delta Games') + '</button>' +
                     '<button class="xs-open" title="Open store page">Details</button>' +
                     '</div>';
                 card.querySelector('.xs-cname').textContent = item.name || item.id;
@@ -30725,7 +30765,7 @@ _VIEWER_DL_JS +
                     }
                     const dlBadge = (h && m && m.dl > 0) ? `<span style="color:var(--ok);font-size:11px;">${m.dl.toFixed(1)} MB/s</span>` : '';
                     const protoBadge = (m && m.proto) ? `<span style="font-size:10px;padding:1px 5px;border-radius:3px;background:rgba(255,255,255,0.07);color:var(--tx2);">${escHtml(m.proto)}</span>` : '';
-                    const borderStyle = isActive ? 'border:1px solid var(--ac);background:rgba(157,229,255,0.08);' : 'background:rgba(255,255,255,0.03);';
+                    const borderStyle = isActive ? 'border:1px solid var(--ac);background:rgba(0,255,255,0.08);' : 'background:rgba(255,255,255,0.03);';
                     return `<div class="gust-pool-row" data-wisp-url="${escHtml(url)}" title="Click to use ${escHtml(url)}" style="display:flex;align-items:center;gap:8px;font-size:12px;font-family:var(--mono);color:var(--tx2);padding:5px 8px;border-radius:5px;cursor:pointer;${borderStyle}">
                         <span style="width:8px;height:8px;border-radius:50%;background:${dotColor};flex-shrink:0;"></span>
                         <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(disp)}</span>
@@ -30921,7 +30961,7 @@ _VIEWER_DL_JS +
                     wispUploadDrop.addEventListener('dragover', e => {
                         e.preventDefault();
                         wispUploadDrop.style.borderColor = 'var(--ac)';
-                        wispUploadDrop.style.background = 'rgba(157,229,255,0.06)';
+                        wispUploadDrop.style.background = 'rgba(0,255,255,0.06)';
                     });
                     wispUploadDrop.addEventListener('dragleave', () => {
                         wispUploadDrop.style.borderColor = '';
@@ -31149,7 +31189,7 @@ _VIEWER_DL_JS +
                 }
                 function applyPreferencesPayload(payload) {
                     if (!payload || typeof payload !== 'object' || (!payload.instData && !payload.sharedData)) {
-                        throw new Error('Invalid GUST preferences file.');
+                        throw new Error('Invalid Delta Games preferences file.');
                     }
                     const inst = (payload.instData && typeof payload.instData === 'object') ? payload.instData : {};
                     const shared = (payload.sharedData && typeof payload.sharedData === 'object') ? payload.sharedData : {};
@@ -32582,8 +32622,8 @@ _VIEWER_DL_JS +
             const tutSteps = [
                 {
                     target: null,
-                    icon: '<i class="fas fa-wind"></i>',
-                    title: 'Welcome to GUST',
+                    icon: '<i class="fas fa-gamepad"></i>',
+                    title: 'Welcome to Delta Games',
                     body: 'A fast, private browser by Nautilus Labs. This tour covers all the key controls and takes under a minute, and can be restarted anytime from Settings.',
                     pos: 'center'
                 },
@@ -32598,7 +32638,7 @@ _VIEWER_DL_JS +
                     target: '#settingsBtn',
                     icon: '<i class="fas fa-gear"></i>',
                     title: 'Settings',
-                    body: 'Configure the WISP server, search engine, wallpaper, font size, cache, shortcuts and more. You can also read about Gust or restart the tutorial from here.',
+                    body: 'Configure the WISP server, search engine, wallpaper, font size, cache, shortcuts and more. You can also read about Delta Games or restart the tutorial from here.',
                     pos: 'below'
                 },
                 {
@@ -32661,7 +32701,7 @@ _VIEWER_DL_JS +
                 {
                     target: '#aiBtn',
                     icon: '<i class="fas fa-wand-magic-sparkles"></i>',
-                    title: 'GUST Assistant',
+                    title: 'Delta Games Assistant',
                     body: 'Opens the AI sidebar. Ask questions about the current page, or just use it like a normal AI chatbot.',
                     pos: 'below-left'
                 },
@@ -32669,7 +32709,7 @@ _VIEWER_DL_JS +
                     target: '#blockToggle',
                     icon: '<i class="fas fa-shield-halved"></i>',
                     title: 'Ad and Tracker Blocking',
-                    body: 'GUST blocks ads and trackers by default. The badge shows your current status. Click on it to toggle it off if a site is not loading correctly.',
+                    body: 'Delta Games blocks ads and trackers by default. The badge shows your current status. Click on it to toggle it off if a site is not loading correctly.',
                     pos: 'below-left'
                 },
                 {
@@ -32691,7 +32731,7 @@ _VIEWER_DL_JS +
                     target: '#ntFavAddBtn',
                     icon: '<i class="fas fa-star"></i>',
                     title: 'Add Favorite',
-                    body: 'Pin your most-visited sites as favorites on the new tab page for instant access. You can add up to 5. Discord Anywhere — a full Discord client built into GUST — comes pinned by default.',
+                    body: 'Pin your most-visited sites as favorites on the new tab page for instant access. You can add up to 5. Discord Anywhere — a full Discord client built into Delta Games — comes pinned by default.',
                     pos: 'below',
                     requiresNewTab: true,
                     targetFallback: '.nt-fav-add'
@@ -32705,26 +32745,10 @@ _VIEWER_DL_JS +
                     requiresNewTab: true
                 },
                 {
-                    target: '#ntGithubBtn',
-                    icon: '<i class="fab fa-github"></i>',
-                    title: 'GitHub',
-                    body: 'GUST is open source. Click to view the repository, report issues, or contribute.',
-                    pos: 'above',
-                    requiresNewTab: true
-                },
-                {
-                    target: '#ntDiscordBtn',
-                    icon: '<i class="fab fa-discord"></i>',
-                    title: 'Join the GUST Discord',
-                    body: 'Join the GUST community on Discord to chat with other users, get help, and stay up to date.',
-                    pos: 'above',
-                    requiresNewTab: true
-                },
-                {
                     target: null,
                     icon: '<i class="fas fa-check-circle"></i>',
                     title: "You're all set!",
-                    body: "That's the full tour! GUST is made with lots of love by the Nautilus Labs dev team, and we'd be overjoyed if you gave our repository a star on GitHub. Enjoy the experience!",
+                    body: "That's the full tour! Enjoy Delta Games.",
                     pos: 'center'
                 }
             ];
@@ -33387,8 +33411,8 @@ _VIEWER_DL_JS +
                 // Docs: https://github.com/pollinations/pollinations/blob/main/APIDOCS.md
                 const POLLINATIONS = 'https://text.pollinations.ai/openai';
                 const MODEL        = 'openai';
-                const _SYSTEM_CTX   = 'You are the GUST Browser\'s AI assistant, GUST Assistant. Reply like a smart friend texting: natural and direct. Be concise but don\'t force brevity if the topic requires more detail. You cannot read the active page content, URL, or title until the user grants Page Context. If the user asks about the active page, including what it says, its URL, or its title/name, explain that you need permission to access the page content, URL, and title, then always append *exactly* this string with zero changes: `function assistantRequestPageContext` — no variations, no abbreviations, no different wording will work. Do NOT write "assistantPageContext", "requestPageContext", "getPageContext", "viewPageContent", or anything else. It MUST be `function assistantRequestPageContext` verbatim. If the user responds with "Approved" followed by page context (content, URL, title, language, viewport), use that information to answer their questions about the page. If the user responds with "Denied" to your request, accept the denial and move on.';
-                const _SYSTEM_NOCTX = 'You are the GUST Browser\'s AI assistant, GUST Assistant. Reply like a smart friend texting: natural, direct, and to the point. Be concise but don\'t force brevity if the topic requires more detail. Only state facts. Do not guess or speculate. If you don\'t know something, say so.';
+                const _SYSTEM_CTX   = 'You are the Delta Games Browser\'s AI assistant, Delta Games Assistant. Reply like a smart friend texting: natural and direct. Be concise but don\'t force brevity if the topic requires more detail. You cannot read the active page content, URL, or title until the user grants Page Context. If the user asks about the active page, including what it says, its URL, or its title/name, explain that you need permission to access the page content, URL, and title, then always append *exactly* this string with zero changes: `function assistantRequestPageContext` — no variations, no abbreviations, no different wording will work. Do NOT write "assistantPageContext", "requestPageContext", "getPageContext", "viewPageContent", or anything else. It MUST be `function assistantRequestPageContext` verbatim. If the user responds with "Approved" followed by page context (content, URL, title, language, viewport), use that information to answer their questions about the page. If the user responds with "Denied" to your request, accept the denial and move on.';
+                const _SYSTEM_NOCTX = 'You are the Delta Games Browser\'s AI assistant, Delta Games Assistant. Reply like a smart friend texting: natural, direct, and to the point. Be concise but don\'t force brevity if the topic requires more detail. Only state facts. Do not guess or speculate. If you don\'t know something, say so.';
                 function _systemPrompt() { return _useContext ? _SYSTEM_CTX : _SYSTEM_NOCTX; }
 
                 let _history   = [];
@@ -33986,7 +34010,7 @@ _VIEWER_DL_JS +
                         bar = document.createElement('div');
                         bar.id = 'aiContinueBar';
                         bar.className = 'ai-permission-bar';
-                        bar.innerHTML = '<span>GUST Assistant was cut off. Continue?</span><div class="perm-btns"><button class="perm-check" id="aiContinueBtn" title="Continue"><i class="fas fa-check"></i></button></div>';
+                        bar.innerHTML = '<span>Delta Games Assistant was cut off. Continue?</span><div class="perm-btns"><button class="perm-check" id="aiContinueBtn" title="Continue"><i class="fas fa-check"></i></button></div>';
                         const inputArea = document.querySelector('.ai-input-area');
                         if (inputArea) inputArea.appendChild(bar);
                         bar.querySelector('#aiContinueBtn').onclick = () => {
@@ -34250,7 +34274,7 @@ _VIEWER_DL_JS +
                     '<button class="gx-topbtn" id="gxOBtn" title="Menu"><i class="fa-brands fa-opera"></i></button>' +
                     '<button id="skinTabSearchBtn" title="Search tabs"></button>');
                 navbar.insertAdjacentHTML('beforeend',
-                    '<button class="tool-btn" id="skinExtShieldBtn" title="GUST Shields" style="display:none;"><i class="fas fa-shield-halved"></i></button>' +
+                    '<button class="tool-btn" id="skinExtShieldBtn" title="Delta Games Shields" style="display:none;"><i class="fas fa-shield-halved"></i></button>' +
                     '<button class="tool-btn" id="skinPuzzleBtn" title="Extensions"></button>' +
                     '<button class="tool-btn" id="skinAvatarBtn" title="You"><span class="sk-avatar">G</span></button>' +
                     '<button class="tool-btn" id="skinMenuBtn" title="Customize and control"><i class="fas fa-ellipsis-vertical" id="skinMenuIcon"></i></button>');
@@ -34407,24 +34431,24 @@ _VIEWER_DL_JS +
                 const SEP = 'sep', HD = t => ({ h: t });
                 const A = {
                     newtab: mi('fa-solid fa-plus', 'New tab', () => createTab()),
-                    newwin: mi('fa-regular fa-window-restore', 'New window', () => { try { window.open(window.location.href, '_blank'); } catch (_) {} }),
+                    newwin: mi('fa-regular fa-gamepadow-restore', 'New window', () => { try { window.open(window.location.href, '_blank'); } catch (_) {} }),
                     history: mi('fa-solid fa-clock-rotate-left', 'History', a => openHistoryAt(a)),
                     bookmarks: mi('fa-regular fa-bookmark', 'Bookmarks bar', () => {
                         const w = $('bookmarksWrap');
                         const btn = (w && w.classList.contains('hidden')) ? $('showBookmarksBtn') : $('bookmarksToggle');
                         if (btn) btn.click();
                     }),
-                    downloads: mi('fa-solid fa-download', 'Downloads', () => go('gust://settings/filesandmedia')),
+                    downloads: mi('fa-solid fa-download', 'Downloads', () => go('deltagames://settings/filesandmedia')),
                     find: mi('fa-solid fa-magnifying-glass', 'Find in page…', () => { try { toggleFindBar(); } catch (_) {} }),
-                    assistant: mi('fa-solid fa-wand-magic-sparkles', 'GUST Assistant', () => { const b = $('aiBtn'); if (b) b.click(); }, { accel: 'Alt+A' }),
+                    assistant: mi('fa-solid fa-wand-magic-sparkles', 'Delta Games Assistant', () => { const b = $('aiBtn'); if (b) b.click(); }, { accel: 'Alt+A' }),
                     metrics: mi('fa-solid fa-gauge-high', 'Browser metrics', () => { const b = $('metricsBtn'); if (b) b.click(); }),
                     inspector: mi('fa-solid fa-code', 'Page inspector', () => { const b = $('codeBtn'); if (b) b.click(); }),
                     logs: mi('fa-solid fa-terminal', 'Developer logs', () => { const b = $('devToggle'); if (b) b.click(); }),
                     shields: mi('fa-solid fa-shield-halved', 'Shields & adblock', a => openShieldsAt(a)),
-                    skins: mi('fa-solid fa-mask', 'Skins', () => go('gust://settings/skins')),
-                    settings: mi('fa-solid fa-gear', 'Settings', () => go('gust://settings')),
+                    skins: mi('fa-solid fa-mask', 'Skins', () => go('deltagames://settings/skins')),
+                    settings: mi('fa-solid fa-gear', 'Settings', () => go('deltagames://settings')),
                     fullscreen: mi('fa-solid fa-expand', 'Fullscreen', () => { const b = $('fullscreenBtn'); if (b) b.click(); }),
-                    about: mi('fa-solid fa-circle-info', 'About GUST', () => go('gust://settings/about'))
+                    about: mi('fa-solid fa-circle-info', 'About Delta Games', () => go('deltagames://settings/about'))
                 };
 
                 // ── Chrome 150 ⋮ menu — full item set with accelerators & submenus ──
@@ -34446,12 +34470,12 @@ _VIEWER_DL_JS +
                     SEP,
                     mi('mi:account-circle', 'Your Chrome', () => openProfilePanel($('skinAvatarBtn')), { cls: 'sk-your-row', badge: 'Not signed in' }),
                     mi('mi:key', 'Passwords and autofill', null, { sub: [
-                        mi('mi:key', 'Google Password Manager', () => go('gust://settings/privacy')),
-                        mi('mi:tune', 'Payment methods', () => go('gust://settings/privacy')),
-                        mi('mi:edit', 'Addresses and more', () => go('gust://settings/privacy'))
+                        mi('mi:key', 'Google Password Manager', () => go('deltagames://settings/privacy')),
+                        mi('mi:tune', 'Payment methods', () => go('deltagames://settings/privacy')),
+                        mi('mi:edit', 'Addresses and more', () => go('deltagames://settings/privacy'))
                     ] }),
                     mi('mi:history', 'History', null, { sub: chromeHistorySub }),
-                    mi('mi:download', 'Downloads', () => go('gust://settings/filesandmedia'), { accel: 'Ctrl+J' }),
+                    mi('mi:download', 'Downloads', () => go('deltagames://settings/filesandmedia'), { accel: 'Ctrl+J' }),
                     mi('mi:star', 'Bookmarks and lists', null, { sub: [
                         mi('mi:star', 'Bookmark this tab', () => { const b = $('bookmarkBtn'); if (b) b.click(); }, { accel: 'Ctrl+D' }),
                         mi('mi:star', 'Show bookmarks bar', A.bookmarks.fn, { accel: 'Ctrl+Shift+B' })
@@ -34461,7 +34485,7 @@ _VIEWER_DL_JS +
                         mi('mi:extension', 'Manage extensions', () => openPuzzlePanel($('skinPuzzleBtn'))),
                         mi('mi:open-in-new', 'Visit Chrome Web Store', () => createTab('https://chromewebstore.google.com'))
                     ] }),
-                    mi('mi:delete', 'Delete browsing data...', () => go('gust://settings/cache'), { accel: 'Ctrl+Shift+Del' }),
+                    mi('mi:delete', 'Delete browsing data...', () => go('deltagames://settings/cache'), { accel: 'Ctrl+Shift+Del' }),
                     SEP,
                     { zoom: true },
                     SEP,
@@ -34479,7 +34503,7 @@ _VIEWER_DL_JS +
                         mi('mi:open-in-new', 'Share...', () => { try { if (navigator.share) navigator.share({ url: urlInput.value }); else copyPageUrl(); } catch (_) {} })
                     ] }),
                     mi('mi:build', 'More tools', null, { sub: [
-                        mi('fa-solid fa-wand-magic-sparkles', 'GUST Assistant', () => { const b = $('aiBtn'); if (b) b.click(); }, { accel: 'Alt+A' }),
+                        mi('fa-solid fa-wand-magic-sparkles', 'Delta Games Assistant', () => { const b = $('aiBtn'); if (b) b.click(); }, { accel: 'Alt+A' }),
                         mi('mi:download', 'Save page as...', savePageAs, { accel: 'Ctrl+S' }),
                         mi('mi:edit', 'Name window...', () => { try { const n = prompt('Window name:', document.title); if (n) document.title = n; } catch (_) {} }),
                         mi('mi:visibility', 'Task manager', () => { const b = $('metricsBtn'); if (b) b.click(); }, { accel: 'Shift+Esc' }),
@@ -34487,11 +34511,11 @@ _VIEWER_DL_JS +
                     ] }),
                     SEP,
                     mi('mi:help', 'Help', null, { sub: [
-                        mi('mi:help', 'About Google Chrome', () => go('gust://settings/about')),
+                        mi('mi:help', 'About Google Chrome', () => go('deltagames://settings/about')),
                         mi('mi:open-in-new', "What's new", () => createTab('https://github.com/nautilus-os')),
                         mi('mi:open-in-new', 'Report an issue', () => createTab('https://github.com/nautilus-os'))
                     ] }),
-                    mi('mi:settings', 'Settings', () => go('gust://settings')),
+                    mi('mi:settings', 'Settings', () => go('deltagames://settings')),
                     mi('mi:logout', 'Exit', () => { try { window.close(); } catch (_) {} })
                 ];
 
@@ -34516,11 +34540,11 @@ _VIEWER_DL_JS +
                     mi('', 'Downloads', A.downloads.fn, { accel: 'Ctrl+J' }),
                     mi('', 'Find in page…', () => { try { toggleFindBar(); } catch (_) {} }, { accel: 'Ctrl+F' }),
                     SEP,
-                    mi('', 'Skins', () => go('gust://settings/skins')),
-                    mi('', 'Settings', () => go('gust://settings'), { accel: 'Alt+P' }),
+                    mi('', 'Skins', () => go('deltagames://settings/skins')),
+                    mi('', 'Settings', () => go('deltagames://settings'), { accel: 'Alt+P' }),
                     SEP,
                     mi('', 'Fullscreen', () => { const b = $('fullscreenBtn'); if (b) b.click(); }, { accel: 'F11' }),
-                    mi('', 'About Opera GX', () => go('gust://settings/about')),
+                    mi('', 'About Opera GX', () => go('deltagames://settings/about')),
                     mi('', 'Exit', () => { try { window.close(); } catch (_) {} })
                 ];
                 const GX_CORNER = [HD('GX Corner'), HD('Free games'),
@@ -34680,7 +34704,7 @@ _VIEWER_DL_JS +
                         return;
                     }
                     const defs = [
-                        { icon: 'mi:key', label: 'Passwords and autofill', fn: () => go('gust://settings/privacy') },
+                        { icon: 'mi:key', label: 'Passwords and autofill', fn: () => go('deltagames://settings/privacy') },
                         { icon: 'mi:edit', label: 'Customize profile', fn: () => { const b = $('ntWallpaperBtn'); if (b) b.click(); } },
                         { icon: 'mi:person-add', label: 'Add Chrome profile', fn: () => { try { window.open(window.location.href, '_blank'); } catch (_) {} } },
                         { icon: 'mi:account-circle', label: 'Open Guest profile', fn: openIncognitoWindow },
@@ -34712,19 +34736,19 @@ _VIEWER_DL_JS +
                     panelEl.dataset.kind = 'puzzle';
                     panelEl.innerHTML =
                         '<div class="skp-section-title">Extensions</div>' +
-                        '<button class="skp-row" id="skpExtRow"><i class="fas fa-shield-halved" style="color:#a8c7fa;width:18px;text-align:center;"></i><span class="sk-lbl">GUST Shields — ad &amp; tracker blocking</span>' +
+                        '<button class="skp-row" id="skpExtRow"><i class="fas fa-shield-halved" style="color:#a8c7fa;width:18px;text-align:center;"></i><span class="sk-lbl">Delta Games Shields — ad &amp; tracker blocking</span>' +
                         '<span class="skp-switch' + (extPinned ? ' on' : '') + '" id="skpExtPin" title="Pin to toolbar"></span></button>' +
                         '<div class="skp-sep"></div>' +
                         panelRow('mi:extension') + panelRow('mi:open-in-new') +
                         '<div style="height:8px;"></div>';
                     const defs2 = [
-                        { label: current === 'firefox' ? 'Manage add-ons' : 'Manage extensions', fn: () => go('gust://settings/privacy') },
+                        { label: current === 'firefox' ? 'Manage add-ons' : 'Manage extensions', fn: () => go('deltagames://settings/privacy') },
                         current === 'firefox'
                             ? { label: 'Visit addons.mozilla.org', fn: () => createTab('https://addons.mozilla.org/en-US/firefox/') }
                             : { label: 'Visit Chrome Web Store', fn: () => createTab('https://chromewebstore.google.com') }
                     ];
                     const rows = panelEl.querySelectorAll('.skp-row');
-                    rows[0].querySelector('.sk-lbl') && (rows[0].querySelector('.sk-lbl').textContent = 'GUST Shields — ad & tracker blocking');
+                    rows[0].querySelector('.sk-lbl') && (rows[0].querySelector('.sk-lbl').textContent = 'Delta Games Shields — ad & tracker blocking');
                     rows[0].addEventListener('click', e => {
                         if (e.target.closest('#skpExtPin')) return;
                         closePanel(); openShieldsAt(anchor);
@@ -34760,7 +34784,7 @@ _VIEWER_DL_JS +
                             .forEach(t => {
                                 const row = document.createElement('button');
                                 row.className = 'skp-row';
-                                let host = ''; try { host = new URL(t.url).hostname; } catch (_) { host = t.url === 'gust://newtab' ? 'New Tab' : (t.url || ''); }
+                                let host = ''; try { host = new URL(t.url).hostname; } catch (_) { host = t.url === 'deltagames://newtab' ? 'New Tab' : (t.url || ''); }
                                 row.innerHTML = '<img style="width:16px;height:16px;border-radius:3px;flex-shrink:0;" data-skfav="' + encodeURIComponent(t.url || '') + '" src="" onerror="this.style.visibility=\'hidden\'">' +
                                     '<span class="sk-lbl" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>' +
                                     '<button class="skp-tabrow-x" title="Close tab">' + miSpan('close') + '</button>';
@@ -34809,7 +34833,7 @@ _VIEWER_DL_JS +
                             const title = (t && t.title) || (tabEl.querySelector('.tab-title') || {}).textContent || '';
                             const url = (t && t.url) || '';
                             hoverEl.querySelector('.hc-title').textContent = title;
-                            hoverEl.querySelector('.hc-url').textContent = url === 'gust://newtab' ? '' : url;
+                            hoverEl.querySelector('.hc-url').textContent = url === 'deltagames://newtab' ? '' : url;
                             hoverEl.style.display = 'block';
                             const r = tabEl.getBoundingClientRect();
                             let left = Math.max(8, Math.min(r.left, window.innerWidth - hoverEl.offsetWidth - 8));
@@ -34926,7 +34950,7 @@ _VIEWER_DL_JS +
                 const MIC_SVG = '<svg viewBox="0 0 24 24"><path fill="#4285f4" d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3z"/><path fill="#34a853" d="M11 18.9h2V22h-2z"/><path fill="#fbbc05" d="M7.05 16.87A6.98 6.98 0 0 1 5 12h2c0 1.38.56 2.63 1.46 3.54l-1.41 1.33z"/><path fill="#ea4335" d="M12 17c1.38 0 2.63-.56 3.54-1.46L16.95 17A6.98 6.98 0 0 1 12 19a6.98 6.98 0 0 1-4.95-2l1.41-1.46c.91.9 2.16 1.46 3.54 1.46z"/><path fill="#4285f4" d="M17 12h2a6.98 6.98 0 0 1-2.05 4.87l-1.41-1.33A4.98 4.98 0 0 0 17 12z"/></svg>';
                 const LENS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path stroke="#4285f4" d="M5 9V7a2 2 0 0 1 2-2h2"/><path stroke="#fbbc05" d="M15 5h2a2 2 0 0 1 2 2v2"/><path stroke="#ea4335" d="M5 15v2a2 2 0 0 0 2 2h2"/><circle cx="12" cy="12" r="3.4" fill="#4285f4" stroke="none"/><circle cx="17.6" cy="17.6" r="2.1" fill="#34a853" stroke="none"/></svg>';
                 function looksLikeUrl(q) {
-                    return /^(https?:\/\/|gust:\/\/|file:\/\/)/i.test(q) || (/^[^\s]+\.[^\s]{2,}/.test(q) && !/\s/.test(q));
+                    return /^(https?:\/\/|deltagames:\/\/|file:\/\/)/i.test(q) || (/^[^\s]+\.[^\s]{2,}/.test(q) && !/\s/.test(q));
                 }
                 function chromeNavigate(q) {
                     q = (q || '').trim();
@@ -35206,7 +35230,7 @@ _VIEWER_DL_JS +
                     tabs.filter(t => zenTabWsId(t) === zws.active).forEach(t => {
                         const row = document.createElement('div');
                         row.className = 'zb-tab' + (t.id === activeTabId ? ' zb-active' : '');
-                        const isNtp = t.url === 'gust://newtab';
+                        const isNtp = t.url === 'deltagames://newtab';
                         const ic = isNtp || isSettingsPage(t.url)
                             ? '<span class="zb-tfb"><i class="fas ' + (isNtp ? 'fa-earth-americas' : 'fa-gear') + '"></i></span>'
                             : '<img alt="">';
@@ -35266,7 +35290,7 @@ _VIEWER_DL_JS +
                     if (!zenOn()) return;
                     const t = tabs.find(x => x.id === activeTabId);
                     const url = t ? t.url : '';
-                    if (!url || url === 'gust://newtab') {
+                    if (!url || url === 'deltagames://newtab') {
                         zbPill.classList.remove('zb-site'); zbPillTxt.textContent = 'Search...';
                     } else if (isSettingsPage(url)) {
                         zbPill.classList.add('zb-site'); zbPillTxt.textContent = 'Settings';
@@ -35297,7 +35321,7 @@ _VIEWER_DL_JS +
                         seen.add(o.url); out.push(o);
                     };
                     tabs.forEach(t => {
-                        if (t.id === activeTabId || t.url === 'gust://newtab' || isSettingsPage(t.url)) return;
+                        if (t.id === activeTabId || t.url === 'deltagames://newtab' || isSettingsPage(t.url)) return;
                         const hay = ((t.title || '') + ' ' + t.url).toLowerCase();
                         if (!q || hay.includes(q)) push({ url: t.url, title: t.title || zenHostOf(t.url), tab: t.id });
                     });
@@ -35601,7 +35625,7 @@ _VIEWER_DL_JS +
                             renderTabs();
                         }),
                         mi('', 'Add to Essentials', () => {
-                            if (t.url && t.url !== 'gust://newtab' && !isSettingsPage(t.url) &&
+                            if (t.url && t.url !== 'deltagames://newtab' && !isSettingsPage(t.url) &&
                                 !favorites.some(f => f && f.url === t.url)) {
                                 favorites.push({ url: t.url, name: t.title || '' });
                                 saveFavorites(); renderFavorites();
@@ -35648,9 +35672,9 @@ _VIEWER_DL_JS +
                         mi('', 'Show bookmarks toolbar', A.bookmarks.fn, { accel: 'Ctrl+Shift+B' })
                     ] }),
                     mi('mi:history', 'History', null, { sub: chromeHistorySub }),
-                    mi('mi:download', 'Downloads', () => go('gust://settings/filesandmedia'), { accel: 'Ctrl+Shift+Y' }),
-                    mi('mi:key', 'Passwords', () => go('gust://settings/privacy')),
-                    mi('mi:extension', 'Extensions and Themes', () => go('gust://settings/skins'), { accel: 'Ctrl+Shift+A' }),
+                    mi('mi:download', 'Downloads', () => go('deltagames://settings/filesandmedia'), { accel: 'Ctrl+Shift+Y' }),
+                    mi('mi:key', 'Passwords', () => go('deltagames://settings/privacy')),
+                    mi('mi:extension', 'Extensions and Themes', () => go('deltagames://settings/skins'), { accel: 'Ctrl+Shift+A' }),
                     SEP,
                     mi('mi:print', 'Print...', () => { if (window.printActivePage) window.printActivePage(); }, { accel: 'Ctrl+P' }),
                     mi('mi:download', 'Save Page As...', savePageAs, { accel: 'Ctrl+Shift+Alt+S' }),
@@ -35658,14 +35682,14 @@ _VIEWER_DL_JS +
                     mi('mi:translate', 'Translate Page...', () => { if (window.translateActivePage) window.translateActivePage((ls.getItem('gust:language:v1') || 'en').slice(0, 2) || 'en'); }),
                     { zoom: true },
                     SEP,
-                    mi('mi:settings', 'Settings', () => go('gust://settings')),
+                    mi('mi:settings', 'Settings', () => go('deltagames://settings')),
                     mi('mi:build', 'More Tools', null, { sub: [
                         mi('', 'Customize Zen...', zenThemePanelOpen),
                         mi('', 'Web Developer Tools', () => { const b = $('codeBtn'); if (b) b.click(); }, { accel: 'F12' }),
                         mi('', 'Task Manager', () => { const b = $('metricsBtn'); if (b) b.click(); })
                     ] }),
                     mi('mi:help', 'Help', null, { sub: [
-                        mi('', 'About Zen', () => go('gust://settings/about'))
+                        mi('', 'About Zen', () => go('deltagames://settings/about'))
                     ] }),
                     SEP,
                     mi('mi:close', 'Quit', () => { try { window.close(); } catch (_) {} }, { accel: 'Ctrl+Q' })
@@ -35705,7 +35729,7 @@ _VIEWER_DL_JS +
                 $('zbReload').addEventListener('click', () => { const r = $('reload') || $('refresh') || $('stop'); if (r) r.click(); });
                 zbPill.addEventListener('click', () => {
                     const t = tabs.find(x => x.id === activeTabId);
-                    zenOpenUrlbar(t && t.url && t.url !== 'gust://newtab' && !isSettingsPage(t.url) ? t.url : '');
+                    zenOpenUrlbar(t && t.url && t.url !== 'deltagames://newtab' && !isSettingsPage(t.url) ? t.url : '');
                 });
                 $('zbNewTab').addEventListener('click', () => createTab());
                 $('zbClear').addEventListener('click', () => {
@@ -35775,7 +35799,7 @@ _VIEWER_DL_JS +
                     try {
                         if (!NTP_RENDERERS[effHome()]) return;
                         const t = tabs.find(x => x.id === activeTabId);
-                        if (t && t.url === 'gust://newtab') urlInput.value = '';
+                        if (t && t.url === 'deltagames://newtab') urlInput.value = '';
                     } catch (_) {}
                 }
                 const _origShowNewTab = showNewTab;
@@ -36351,12 +36375,12 @@ _VIEWER_DL_JS +
                     if (t && SKIN_PAGES[t.url]) closeTabAnimated(t.id);
                     else closeGXPages();
                 }
-                SKIN_PAGES['gust://gx-corner'] = {
+                SKIN_PAGES['deltagames://gx-corner'] = {
                     title: 'GX Corner',
                     open: () => { gxControl.classList.remove('open'); if (!gxCorner.innerHTML) renderGXCornerShell(); gxCorner.classList.add('open'); loadGXCorner(); },
                     close: () => gxCorner.classList.remove('open')
                 };
-                SKIN_PAGES['gust://gx-control'] = {
+                SKIN_PAGES['deltagames://gx-control'] = {
                     title: 'GX Control',
                     open: () => { gxCorner.classList.remove('open'); renderGXControl(); gxControl.classList.add('open'); },
                     close: () => gxControl.classList.remove('open')
@@ -36375,7 +36399,7 @@ _VIEWER_DL_JS +
                         '<div class="gxp-head"><i class="fa-solid fa-gauge-high"></i><h1>GX CONTROL</h1><button class="gxp-x" id="gxcX"><i class="fas fa-xmark"></i></button></div>' +
                         '<div class="gxc-grid">' +
                         '<div class="gxc-card"><div class="gxc-cardhead"><i class="fa-solid fa-wifi"></i><span class="t">Network Limiter</span></div>' +
-                        '<div class="gxc-sub">Caps how many parallel connections GUST opens through the WISP proxy. Lower = lighter on your network.</div>' +
+                        '<div class="gxc-sub">Caps how many parallel connections Delta Games opens through the WISP proxy. Lower = lighter on your network.</div>' +
                         '<div class="gxc-presets" id="gxcNet">' +
                         [[1, 'Slow'], [3, 'Eco'], [6, 'Normal'], [9, 'Fast'], [12, 'Unleashed']].map(p =>
                             '<button class="gxc-preset' + (netSel === p[0] ? ' sel' : '') + '" data-n="' + p[0] + '">' + p[1] + '<br><span style="opacity:.55;font-size:10px;">' + p[0] + ' threads</span></button>').join('') +
@@ -36391,7 +36415,7 @@ _VIEWER_DL_JS +
                         '<div class="gxc-sub">Low-power mode: disables UI animations and transitions to cut render work.</div></div>' +
                         '<div class="gxc-card"><div class="gxc-cardhead"><i class="fa-solid fa-shield-halved"></i><span class="t">Ad Blocker</span>' +
                         '<div class="settings-switch gxc-sw' + ($('blockToggle').classList.contains('on') ? ' on' : '') + '" id="gxcAdSw"><div class="settings-switch-track"><div class="settings-switch-thumb"></div></div></div></div>' +
-                        '<div class="gxc-sub">GUST Shields — blocks ads &amp; trackers on proxied pages.</div></div>' +
+                        '<div class="gxc-sub">Delta Games Shields — blocks ads &amp; trackers on proxied pages.</div></div>' +
                         '<div class="gxc-card wide"><div class="gxc-cardhead"><i class="fa-solid fa-tower-broadcast"></i><span class="t">Multi-WISP Pool</span>' +
                         '<div class="settings-switch gxc-sw' + (poolModeOn() ? ' on' : '') + '" id="gxcWispSw"><div class="settings-switch-track"><div class="settings-switch-thumb"></div></div></div></div>' +
                         '<div class="gxc-sub">Round-robins traffic across many WISP relays and fails over to the fastest healthy one. Benchmarked at every startup.</div>' +
@@ -36503,7 +36527,7 @@ _VIEWER_DL_JS +
                         rows.forEach(t => {
                             const r = document.createElement('div');
                             r.className = 'gxc-tabrow';
-                            r.innerHTML = '<i class="fa-solid ' + (t.id === activeTabId ? 'fa-fire' : 'fa-window-maximize') + '" style="color:' + (t.id === activeTabId ? 'var(--ac)' : '#4a4556') + ';font-size:12px;"></i>' +
+                            r.innerHTML = '<i class="fa-solid ' + (t.id === activeTabId ? 'fa-fire' : 'fa-gamepadow-maximize') + '" style="color:' + (t.id === activeTabId ? 'var(--ac)' : '#4a4556') + ';font-size:12px;"></i>' +
                                 '<span class="tt"></span><span class="sz">' + fmtBytes(cachedSize(t)) + '</span>' +
                                 '<button class="gxc-kill">KILL</button>';
                             r.querySelector('.tt').textContent = (t.title || 'Tab') + (t.id === activeTabId ? '  (active)' : '');
@@ -36527,7 +36551,7 @@ _VIEWER_DL_JS +
                     if (ex) { switchToTab(ex.id); return; }
                     createTab(url);
                 }
-                function openGXControl() { gxPageToggle('gust://gx-control'); }
+                function openGXControl() { gxPageToggle('deltagames://gx-control'); }
                 try { if (ls.getItem('gust:gx:lowpower') === '1') document.documentElement.classList.add('gx-lowpower'); } catch (_) {}
 
                 // GX Corner — live data through direct CORS APIs + the GUST proxy
@@ -36630,7 +36654,7 @@ _VIEWER_DL_JS +
                         } catch (e) { box.innerHTML = '<div class="gxk-load">News unavailable</div>'; }
                     })();
                 }
-                function openGXCorner() { gxPageToggle('gust://gx-corner'); }
+                function openGXCorner() { gxPageToggle('deltagames://gx-corner'); }
 
                 // ═══════════ BRAVE deep implementation ═══════════
                 const BSTAT_KEY = 'gust:brave:stats:v1';
@@ -36823,7 +36847,7 @@ _VIEWER_DL_JS +
                         if (p) p.click();
                         closePanel();
                     });
-                    panelEl.querySelector('#bshGlobal').addEventListener('click', () => { closePanel(); go('gust://settings/privacy'); });
+                    panelEl.querySelector('#bshGlobal').addEventListener('click', () => { closePanel(); go('deltagames://settings/privacy'); });
                     positionPanel(anchor);
                 }
                 function openBraveRewards(anchor) {
@@ -36854,12 +36878,12 @@ _VIEWER_DL_JS +
                         mi('mi:star', 'Bookmark this tab', () => { const b = $('bookmarkBtn'); if (b) b.click(); }, { accel: 'Ctrl+D' }),
                         mi('mi:star', 'Show bookmarks bar', A.bookmarks.fn, { accel: 'Ctrl+Shift+B' })
                     ] }),
-                    mi('mi:download', 'Downloads', () => go('gust://settings/filesandmedia'), { accel: 'Ctrl+J' }),
+                    mi('mi:download', 'Downloads', () => go('deltagames://settings/filesandmedia'), { accel: 'Ctrl+J' }),
                     mi('mi:extension', 'Extensions', null, { sub: [
                         mi('mi:extension', 'Manage extensions', () => openPuzzlePanel($('skinPuzzleBtn'))),
                         mi('mi:open-in-new', 'Visit Web Store', () => createTab('https://chromewebstore.google.com'))
                     ] }),
-                    mi('mi:delete', 'Delete browsing data...', () => go('gust://settings/cache'), { accel: 'Ctrl+Shift+Del' }),
+                    mi('mi:delete', 'Delete browsing data...', () => go('deltagames://settings/cache'), { accel: 'Ctrl+Shift+Del' }),
                     SEP,
                     { zoom: true },
                     SEP,
@@ -36869,17 +36893,17 @@ _VIEWER_DL_JS +
                         mi('mi:content-copy', 'Copy URL', copyPageUrl)
                     ] }),
                     mi('mi:build', 'More tools', null, { sub: [
-                        mi('fa-solid fa-wand-magic-sparkles', 'GUST Assistant', () => { const b = $('aiBtn'); if (b) b.click(); }, { accel: 'Alt+A' }),
+                        mi('fa-solid fa-wand-magic-sparkles', 'Delta Games Assistant', () => { const b = $('aiBtn'); if (b) b.click(); }, { accel: 'Alt+A' }),
                         mi('mi:download', 'Save page as...', savePageAs, { accel: 'Ctrl+S' }),
                         mi('mi:visibility', 'Task manager', () => { const b = $('metricsBtn'); if (b) b.click(); }, { accel: 'Shift+Esc' }),
                         mi('mi:build', 'Developer tools', () => { const b = $('codeBtn'); if (b) b.click(); }, { accel: 'F12' })
                     ] }),
                     SEP,
                     mi('mi:help', 'Help', null, { sub: [
-                        mi('mi:help', 'About Brave', () => go('gust://settings/about')),
+                        mi('mi:help', 'About Brave', () => go('deltagames://settings/about')),
                         mi('mi:open-in-new', 'Report an issue', () => createTab('https://github.com/nautilus-os'))
                     ] }),
-                    mi('mi:settings', 'Settings', () => go('gust://settings')),
+                    mi('mi:settings', 'Settings', () => go('deltagames://settings')),
                     mi('mi:logout', 'Exit', () => { try { window.close(); } catch (_) {} })
                 ];
 
@@ -36894,8 +36918,8 @@ _VIEWER_DL_JS +
                         mi('', 'Show bookmarks toolbar', A.bookmarks.fn, { accel: 'Ctrl+Shift+B' })
                     ] }),
                     mi('', 'History', null, { sub: chromeHistorySub }),
-                    mi('', 'Downloads', () => go('gust://settings/filesandmedia'), { accel: 'Ctrl+J' }),
-                    mi('', 'Passwords', () => go('gust://settings/privacy')),
+                    mi('', 'Downloads', () => go('deltagames://settings/filesandmedia'), { accel: 'Ctrl+J' }),
+                    mi('', 'Passwords', () => go('deltagames://settings/privacy')),
                     mi('', 'Add-ons and themes', () => openPuzzlePanel($('skinPuzzleBtn')), { accel: 'Ctrl+Shift+A' }),
                     SEP,
                     mi('', 'Print...', () => { if (window.printActivePage) window.printActivePage(); }, { accel: 'Ctrl+P' }),
@@ -36904,16 +36928,16 @@ _VIEWER_DL_JS +
                     mi('', 'Translate page...', () => { if (window.translateActivePage) window.translateActivePage((ls.getItem('gust:language:v1') || 'en').slice(0, 2) || 'en'); }),
                     { zoom: true },
                     SEP,
-                    mi('', 'Settings', () => go('gust://settings')),
+                    mi('', 'Settings', () => go('deltagames://settings')),
                     mi('', 'More tools', null, { sub: [
-                        mi('', 'GUST Assistant', () => { const b = $('aiBtn'); if (b) b.click(); }, { accel: 'Alt+A' }),
-                        mi('', 'Customize toolbar...', () => go('gust://settings/skins')),
+                        mi('', 'Delta Games Assistant', () => { const b = $('aiBtn'); if (b) b.click(); }, { accel: 'Alt+A' }),
+                        mi('', 'Customize toolbar...', () => go('deltagames://settings/skins')),
                         mi('', 'Task Manager', () => { const b = $('metricsBtn'); if (b) b.click(); }, { accel: 'Shift+Esc' }),
                         mi('', 'Web Developer Tools', () => { const b = $('codeBtn'); if (b) b.click(); }, { accel: 'F12' }),
                         mi('', 'Browser logs', () => { const b = $('devToggle'); if (b) b.click(); })
                     ] }),
                     mi('', 'Help', null, { sub: [
-                        mi('', 'About Firefox', () => go('gust://settings/about')),
+                        mi('', 'About Firefox', () => go('deltagames://settings/about')),
                         mi('', 'Report broken site...', () => createTab('https://github.com/nautilus-os'))
                     ] }),
                     SEP,
@@ -39400,7 +39424,7 @@ _VIEWER_DL_JS +
                     try {
                         if (!manual) {
                             const autoPref = ls.getItem(LS_AUTO_KEY);
-                            if (autoPref === '0') return;
+                            if (autoPref !== '1') return;
                             const lastChk = parseInt(ls.getItem(LS_LAST_CHK_KEY) || '0', 10);
                             if (Date.now() - lastChk < AUTO_CHECK_INTERVAL_MS) return;
                         }
@@ -39468,8 +39492,8 @@ _VIEWER_DL_JS +
                     if (autoSw) {
                         try {
                             const v = ls.getItem(LS_AUTO_KEY);
-                            if (v === '0') autoSw.classList.remove('on');
-                            else autoSw.classList.add('on');
+                            if (v === '1') autoSw.classList.add('on');
+                            else autoSw.classList.remove('on');
                         } catch (e) {}
                         autoSw.addEventListener('click', () => {
                             const on = autoSw.classList.toggle('on');
@@ -39522,14 +39546,14 @@ _VIEWER_DL_JS +
                 </mask>
             </defs>
             <rect width="100%" height="100%" fill="rgba(0,0,0,0.48)" mask="url(#spotMask)" id="spotOverlay" />
-            <rect id="spotRing" x="0" y="0" width="0" height="0" rx="12" fill="none" stroke="var(--ac, #9de5ff)"
+            <rect id="spotRing" x="0" y="0" width="0" height="0" rx="12" fill="none" stroke="var(--ac, #00ffff)"
                 stroke-width="1" />
         </svg>
         <div id="tutorialCloneWrap" style="position:absolute;inset:0;pointer-events:none;z-index:2;">
             <!-- pointer-events:none so the clone is visual-only; the SVG backdrop above intercepts all background clicks -->
         </div>
         <div id="tutorialRing"
-            style="position:absolute;pointer-events:none;border:1.5px solid #9de5ff;border-radius:8px;display:none;transition:none;z-index:3;">
+            style="position:absolute;pointer-events:none;border:1.5px solid #00ffff;border-radius:8px;display:none;transition:none;z-index:3;">
         </div>
         <div id="tutorialCard" style="
                         position:absolute;
@@ -39538,7 +39562,7 @@ _VIEWER_DL_JS +
                         border:1px solid var(--ac);
                         border-radius:16px;
                         padding:24px 26px 20px;
-                        box-shadow:0 12px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(100,210,255,0.08);
+                        box-shadow:0 12px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(0,255,255,0.08);
                         pointer-events:all;
                         transition: opacity .15s ease, transform .2s cubic-bezier(0.34, 1.56, 0.64, 1);
                         opacity:0;
@@ -39552,7 +39576,7 @@ _VIEWER_DL_JS +
             <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;">
                 <div id="tutorialIcon" style="
                                 width:42px;height:42px;border-radius:11px;
-                                background:rgba(100,210,255,0.12);
+                                background:rgba(0,255,255,0.12);
                                 display:flex;align-items:center;justify-content:center;
                                 flex-shrink:0;color:var(--ac);font-size:18px;
                             "></div>
